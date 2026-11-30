@@ -13,9 +13,5 @@ dp -- UC6
 UC6 -- llm
 
 UC6 ..> UC6_1 : <<include>>
-note on link
-Il dipendente visualizza i dati
-riferiti alla richiesta in preparazione
-end note
 
 @enduml

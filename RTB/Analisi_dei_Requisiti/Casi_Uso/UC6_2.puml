@@ -15,9 +15,5 @@ UC6 -- llm
 UC6 -- nexum
 
 UC6 ..> UC6_2 : <<include>>
-note on link
-Il dipendente dà conferma esplicita
-dell'invio della richiesta
-end note
 
 @enduml

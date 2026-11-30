@@ -16,8 +16,8 @@ UC6 -- nexum
 
 UC6 <.. UC6_4 : <<extend>>
 note on link
-Richiesta non valida o in
-sovrapposizione temporale con altre
+Duplicato esatto, dati non validi,
+profilo presenze incompleto o errore tecnico persistente
 end note
 
 @enduml
