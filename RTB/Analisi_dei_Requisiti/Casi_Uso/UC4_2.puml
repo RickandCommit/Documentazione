@@ -15,7 +15,7 @@ UC4 -- nexum
 UC4 <.. UC4_2 : <<extend>>
 note on link
 Servizi NEXUM segnalano
-saldi non disponibili (501)
+saldi non disponibili
 end note
 
 @enduml
