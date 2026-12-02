@@ -502,8 +502,7 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
     int_metas.sort(key=lambda x: x["date"], reverse=True)
     int_html = build_verbali_html(int_metas, folder, "Interni")
 
-    # Normalizza soltanto i PDF compilati nello staging del sito.
-    # I sorgenti nella repository e i verbali non vengono modificati.
+    # Versionamento PDF nello staging
     phase_site_dir = os.path.join(site_dir, folder)
     os.makedirs(phase_site_dir, exist_ok=True)
     pdf_groups = {}
@@ -514,7 +513,7 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
         pdf_groups.setdefault(logical_base, []).append(fname)
 
     for logical_base, names in pdf_groups.items():
-        # La versione dichiarata dal sorgente Typst prevale sempre sul testo del PDF.
+        # Priorità alla versione Typst
         typ_candidates = [
             os.path.join(phase_root, f"{logical_base}.typ"),
             os.path.join(phase_root, logical_base, f"{logical_base}.typ"),
@@ -523,7 +522,7 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
         if typ_path:
             version = extract_metadata_from_typ(typ_path)["version"]
         else:
-            # PDF senza sorgente: usa un suffisso esistente o la versione in copertina.
+            # Versione da nome file o copertina
             versioned = [n for n in names if re.search(r"_v\d+\.\d+\.\d+\.pdf$", n)]
             if versioned:
                 latest = max(versioned, key=lambda n: tuple(map(int, re.search(r"_v(\d+)\.(\d+)\.(\d+)\.pdf$", n).groups())))
@@ -542,8 +541,7 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
         target_path = os.path.join(phase_site_dir, target_name)
         unversioned_name = f"{logical_base}.pdf"
 
-        # Se la build ha appena compilato il PDF non versionato, è quello corrente.
-        # Altrimenti accetta esclusivamente la versione prevista dal sorgente.
+        # Selezione del PDF corrente
         if unversioned_name in names:
             current_name = unversioned_name
         elif target_name in names:
@@ -556,15 +554,14 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
         current_path = os.path.join(phase_site_dir, current_name)
         if current_path != target_path:
             os.replace(current_path, target_path)
-        # Rimuovi eventuali copie precedenti solo nello staging _site.
+        # Rimozione duplicati nello staging
         for old_name in names:
             old_path = os.path.join(phase_site_dir, old_name)
             if old_path != target_path and os.path.exists(old_path):
                 os.remove(old_path)
         print(f"    [PDF] {folder}/{target_name}")
 
-    # La scansione include anche i sorgenti .typ per il fallback, ma una card
-    # deve apparire una sola volta anche dopo la rinomina del PDF.
+    # Deduplicazione PDF e sorgenti Typst
     doc_search_dirs = [phase_site_dir, phase_root]
     raw_doc_paths = list_documents_in_dirs(doc_search_dirs)
     doc_by_name = {}
