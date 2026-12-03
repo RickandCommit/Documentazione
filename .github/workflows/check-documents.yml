@@ -13,14 +13,6 @@ on:
   pull_request:
     branches:
       - main
-    paths:
-      - 'Candidatura/**'
-      - 'RTB/**'
-      - 'PB/**'
-      - 'Diapositive/**'
-      - '.github/template/**'
-      - '.github/scripts/**'
-      - '.github/workflows/**'
   workflow_dispatch:
 
 concurrency:
