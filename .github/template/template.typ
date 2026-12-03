@@ -3,6 +3,7 @@
 
 #let issue(n) = link("https://github.com/RickandCommit/Documentazione/issues/" + str(n))[#text(fill: rgb("#0969da"))[#underline[\##n]]]
 #let nessuna = [Nessuna azione operativa.]
+#let gloss(termine) = [#termine#super[G]]
 
 // Asset grafici condivisi (risolti relativamente a questo file template)
 #let logo-inline = box(height: 11pt, baseline: 15%)[#image("assets/neon_logo.png")]
@@ -14,7 +15,7 @@
   titolo: "",
   tipo: "Verbale Interno",
   data: "",
-  versione: "v1.0.0",
+  versione: "",
   ultima-modifica: "",
   ora-inizio: "",
   ora-fine: "",
@@ -28,6 +29,7 @@
   approvatore: "",
   approvatori: (),
   destinatari: [Prof. Tullio Vardanega \ Prof. Riccardo Cardin],
+  partecipanti: (),
   body
 ) = {
   let doc-title = if titolo != "" {
@@ -81,8 +83,10 @@
     #text(size: 10.5pt)[Corso di Ingegneria del Software · A.A. 2026/2027]
     #v(0.35cm)
     #text(size: 24pt, weight: "bold")[#titolo]
-    #v(0.15cm)
-    #text(size: 10pt, style: "italic")[Versione #versione · Ultima modifica: #ultima-modifica]
+    #if versione != "" [
+      #v(0.15cm)
+      #text(size: 10pt, style: "italic")[Versione #versione#if ultima-modifica != "" [ · Ultima modifica: #ultima-modifica]]
+    ]
   ]
 
   v(0.25cm)
@@ -124,12 +128,45 @@
     ..table-rows,
   )
 
+  if partecipanti != () {
+    v(0.25cm)
+    let has-role = type(partecipanti.at(0)) == array and partecipanti.at(0).len() >= 3
+    let part-cells = ()
+    if has-role {
+      part-cells += ([*Nome Cognome*], [*Ruolo / Ente*], table.cell(align: center)[*Presenza*])
+      for p in partecipanti {
+        part-cells += ([#p.at(0)], [#p.at(1)], table.cell(align: center)[#p.at(2)])
+      }
+      table(
+        columns: (1fr, 1fr, auto),
+        stroke: 0.5pt + rgb("#b5b5b5"),
+        inset: 5pt,
+        fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
+        ..part-cells,
+      )
+    } else {
+      part-cells += ([*Nome Cognome*], table.cell(align: center)[*Presenza*])
+      for p in partecipanti {
+        part-cells += ([#p.at(0)], table.cell(align: center)[#p.at(1)])
+      }
+      table(
+        columns: (1fr, auto),
+        stroke: 0.5pt + rgb("#b5b5b5"),
+        inset: 5pt,
+        fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
+        ..part-cells,
+      )
+    }
+    v(0.05cm)
+    text(size: 8.5pt, style: "italic")[Legenda: P = Presente · A = Assente]
+  }
+
   v(0.25cm)
 
   body
 }
 
-// Helper standard per il Registro delle Modifiche nei verbali
+// Helper legacy per Registro delle Modifiche (non usare nei verbali RTB/PB)
 #let registro-modifiche(..righe) = {
   heading(level: 1, numbering: none, outlined: false)[Registro delle modifiche]
   text(size: 8.5pt)[
@@ -221,22 +258,15 @@
   v(0.5cm)
 
   let app-val = if approvatori != () { approvatori } else { approvatore }
-  let label-doc-red = if type(redattori) == array and redattori.len() == 1 { [*Redattore*] } else { [*Redattori*] }
-  let label-doc-ver = if type(verificatori) == array and verificatori.len() == 1 { [*Verificatore*] } else { [*Verificatori*] }
   let label-doc-app = if type(app-val) == array and app-val.len() > 1 { [*Approvatori (Responsabili)*] } else { [*Approvazione per il rilascio*] }
-
-  let formatted-red = if type(redattori) == array { redattori.join(", ") } else { redattori }
-  let formatted-ver = if type(verificatori) == array { verificatori.join(", ") } else { verificatori }
   let formatted-app = if type(app-val) == array { app-val.join(", ") } else if app-val != "" { app-val } else { [—] }
+  let label-data = if stato == "Approvato" { [*Data approvazione*] } else { [*Data*] }
 
   let doc-table-rows = (
     [*Versione*], [#versione],
-    [*Data approvazione*], [#data],
+    label-data, [#data],
     [*Stato*], [#stato],
     [*Uso*], [#uso],
-    [#label-doc-red], [#formatted-red],
-    [#label-doc-ver], [#formatted-ver],
-    [*Esito verifica*], [#esito-verifica],
   )
 
   if app-val != "" and app-val != () {
@@ -260,6 +290,7 @@
 // ==================== TEMPLATE LETTERA DI PRESENTAZIONE ====================
 #let lettera(
   titolo: "Lettera di Presentazione",
+  fase: "Candidatura",
   data: "30 Ottobre 2026",
   destinatari: [
     *Ai gentili Committenti:* \
@@ -268,15 +299,18 @@
     Università di Padova \
     Dipartimento di Matematica «Tullio Levi-Civita»
   ],
-  mittente: [
+  mittente: none,
+  body
+) = {
+  let mittente-effettivo = if mittente != none {
+    mittente
+  } else [
     *Mittente:* \
     Gruppo *RickandCommit* \
     Email: #link("mailto:rickandcommit@gmail.com")[rickandcommit\@gmail.com] \
     \
-    *Data:* 30 Ottobre 2026
-  ],
-  body
-) = {
+    *Data:* #data
+  ]
   set document(title: titolo + " — RickandCommit", author: "RickandCommit")
   set page(
     paper: "a4",
@@ -309,7 +343,7 @@
           #text(size: 8.5pt, weight: "bold")[RickandCommit]
         ],
         [#text(size: 8.5pt)[#counter(page).display()]],
-        [#text(size: 8.5pt)[Candidatura — #data]],
+        [#text(size: 8.5pt)[#fase — #data]],
       )
     ]
   )
@@ -331,7 +365,7 @@
   grid(
     columns: (1fr, 1.2fr),
     gutter: 1cm,
-    mittente,
+    mittente-effettivo,
     destinatari,
   )
 
