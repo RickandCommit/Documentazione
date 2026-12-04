@@ -4,6 +4,9 @@
 #let issue(n) = link("https://github.com/RickandCommit/Documentazione/issues/" + str(n))[#text(fill: rgb("#0969da"))[#underline[\##n]]]
 #let nessuna = [Nessuna azione operativa.]
 
+// Marcatura rapida dei termini di glossario: #gloss[RAG] -> RAG con "G" ad apice
+#let gloss(termine) = [#termine#super[G]]
+
 // Asset grafici condivisi (risolti relativamente a questo file template)
 #let logo-inline = box(height: 11pt, baseline: 15%)[#image("assets/neon_logo.png")]
 #let logo-completo(width: 5.5cm) = image("assets/neon_completo.png", width: width)
@@ -14,7 +17,7 @@
   titolo: "",
   tipo: "Verbale Interno",
   data: "",
-  versione: "v1.0.0",
+  versione: "", // opzionale: lasciare vuoto nei nuovi verbali RTB (i verbali non hanno registro delle modifiche)
   ultima-modifica: "",
   ora-inizio: "",
   ora-fine: "",
@@ -82,7 +85,9 @@
     #v(0.35cm)
     #text(size: 24pt, weight: "bold")[#titolo]
     #v(0.15cm)
-    #text(size: 10pt, style: "italic")[Versione #versione · Ultima modifica: #ultima-modifica]
+    #if versione != "" or ultima-modifica != "" [
+      #text(size: 10pt, style: "italic")[Versione #versione · Ultima modifica: #ultima-modifica]
+    ]
   ]
 
   v(0.25cm)
@@ -129,7 +134,9 @@
   body
 }
 
-// Helper standard per il Registro delle Modifiche nei verbali
+// Helper standard per il Registro delle Modifiche.
+// Solo per i documenti soggetti a ciclo di vita (NdP, AdR, PdP, PdQ, Glossario).
+// NON va usato nei nuovi verbali RTB né nella Lettera di Presentazione.
 #let registro-modifiche(..righe) = {
   heading(level: 1, numbering: none, outlined: false)[Registro delle modifiche]
   text(size: 8.5pt)[
@@ -221,22 +228,19 @@
   v(0.5cm)
 
   let app-val = if approvatori != () { approvatori } else { approvatore }
-  let label-doc-red = if type(redattori) == array and redattori.len() == 1 { [*Redattore*] } else { [*Redattori*] }
-  let label-doc-ver = if type(verificatori) == array and verificatori.len() == 1 { [*Verificatore*] } else { [*Verificatori*] }
+  // Redattori, verificatori ed esito verifica NON sono più mostrati in copertina:
+  // sono già tracciati nel Registro delle modifiche. I parametri restano accettati
+  // (e ignorati) per non rompere la compilazione dei documenti esistenti.
+  let label-data = if stato == "Approvato" { [*Data*] } else { [*Data ultima revisione*] }
   let label-doc-app = if type(app-val) == array and app-val.len() > 1 { [*Approvatori (Responsabili)*] } else { [*Approvazione per il rilascio*] }
 
-  let formatted-red = if type(redattori) == array { redattori.join(", ") } else { redattori }
-  let formatted-ver = if type(verificatori) == array { verificatori.join(", ") } else { verificatori }
   let formatted-app = if type(app-val) == array { app-val.join(", ") } else if app-val != "" { app-val } else { [—] }
 
   let doc-table-rows = (
     [*Versione*], [#versione],
-    [*Data approvazione*], [#data],
+    [#label-data], [#data],
     [*Stato*], [#stato],
     [*Uso*], [#uso],
-    [#label-doc-red], [#formatted-red],
-    [#label-doc-ver], [#formatted-ver],
-    [*Esito verifica*], [#esito-verifica],
   )
 
   if app-val != "" and app-val != () {
@@ -260,6 +264,7 @@
 // ==================== TEMPLATE LETTERA DI PRESENTAZIONE ====================
 #let lettera(
   titolo: "Lettera di Presentazione",
+  fase: "Candidatura", // usare fase: "RTB" per la Lettera di Presentazione RTB
   data: "30 Ottobre 2026",
   destinatari: [
     *Ai gentili Committenti:* \
@@ -268,15 +273,17 @@
     Università di Padova \
     Dipartimento di Matematica «Tullio Levi-Civita»
   ],
-  mittente: [
+  mittente: none,
+  body
+) = {
+  // Mittente di default: usa la data passata come parametro (nessuna data hardcoded)
+  let mittente = if mittente != none { mittente } else [
     *Mittente:* \
     Gruppo *RickandCommit* \
     Email: #link("mailto:rickandcommit@gmail.com")[rickandcommit\@gmail.com] \
     \
-    *Data:* 30 Ottobre 2026
-  ],
-  body
-) = {
+    *Data:* #data
+  ]
   set document(title: titolo + " — RickandCommit", author: "RickandCommit")
   set page(
     paper: "a4",
@@ -309,7 +316,7 @@
           #text(size: 8.5pt, weight: "bold")[RickandCommit]
         ],
         [#text(size: 8.5pt)[#counter(page).display()]],
-        [#text(size: 8.5pt)[Candidatura — #data]],
+        [#text(size: 8.5pt)[#fase — #data]],
       )
     ]
   )
