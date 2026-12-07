@@ -19,7 +19,7 @@
 Il presente repository raccoglie l'intera documentazione tecnica, gestionale e formale prodotta dal gruppo **RickandCommit** per il progetto didattico del corso di **Ingegneria del Software** (Laurea Triennale in Informatica, Università di Padova, a.a. 2026/2027).
 
 A seguito della fase di valutazione comparativa e candidatura, al gruppo è stato ufficialmente aggiudicato l'appalto per il capitolato:
-* **Capitolato:** **C2 — NEXUM Concierge**  (Assistente conversazionale AI per dipendenti su ferie, permessi e policy aziendali)
+* **Capitolato:** **C2 — NEXUM Concierge** (Assistente conversazionale AI per dipendenti su ferie, permessi e policy aziendali)
 * **Azienda Proponente:** **Eggon S.r.l.**
 * **Committenti:** Prof. Tullio Vardanega, Prof. Riccardo Cardin
 
@@ -119,7 +119,7 @@ Per conformità alle direttive di progetto, ogni modifica documentale segue un r
 ## 📬 Contatti e Riferimenti
 
 * **Repository:** [https://github.com/RickandCommit/Documentazione](https://github.com/RickandCommit/Documentazione)
-* **Repository PoC** [https://github.com/RickandCommit/PoC---Concierge](https://github.com/RickandCommit/PoC---Concierge)
+* **Repository PoC:** [https://github.com/RickandCommit/PoC---Concierge](https://github.com/RickandCommit/PoC---Concierge)
 * **Sito Web Pubblico:** [https://rickandcommit.github.io/Documentazione/](https://rickandcommit.github.io/Documentazione/)
 * **Email Ufficiale:** [rickandcommit@gmail.com](mailto:rickandcommit@gmail.com)
 * **Organizzazione GitHub:** [RickandCommit](https://github.com/RickandCommit)
