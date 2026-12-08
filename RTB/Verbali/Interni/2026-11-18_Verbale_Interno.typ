@@ -4,52 +4,30 @@
   titolo: "Verbale del Sesto Incontro",
   tipo: "Verbale Interno",
   data: "2026-11-18",
-  versione: "v1.0.0",
-  ultima-modifica: "2026-11-24",
   ora-inizio: "15.00",
   ora-fine: "16.00",
   modalita: "Discord",
   stato: "Approvato",
   redattore: "Nicola Bonetto",
   verificatore: "Dorde Blagojevic",
-  esito-verifica: "Positivo"
-)
-
-// ==================== REGISTRO DELLE MODIFICHE ====================
-#registro-modifiche(
-  table.cell(align: center)[1.0.0], table.cell(align: center)[2026-11-24], [Approvazione per il rilascio], [Sara Stefani], [—],
-  table.cell(align: center)[0.2.0], table.cell(align: center)[2026-11-24], [Chiarimento su persistenza chat e correzioni minori], [Nicola Bonetto], [Dorde Blagojevic],
-  table.cell(align: center)[0.1.0], table.cell(align: center)[2026-11-23], [Stesura iniziale del verbale], [Nicola Bonetto], [Dorde Blagojevic],
+  esito-verifica: "Positivo",
+  partecipanti: (
+    ("Jatin Bajaj", "P"),
+    ("Dorde Blagojevic", "P"),
+    ("Nicola Bonetto", "P"),
+    ("Francesco Furin", "P"),
+    ("Luka Lacic", "P"),
+    ("Alessandro Rasia dal Polo", "P"),
+    ("Sara Stefani", "P"),
+  )
 )
 
 #pagebreak()
 #outline(title: "Indice")
 #pagebreak()
 
-// ==================== 1. PARTECIPANTI ====================
-= Partecipanti
 
-#table(
-  columns: (1fr, auto),
-  stroke: 0.5pt + rgb("#b5b5b5"),
-  inset: 6pt,
-  fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
-  [*Nome Cognome*], table.cell(align: center)[*Presenza*],
-  [Jatin Bajaj], table.cell(align: center)[P],
-  [Dorde Blagojevic], table.cell(align: center)[P],
-  [Nicola Bonetto], table.cell(align: center)[P],
-  [Francesco Furin], table.cell(align: center)[P],
-  [Luka Lacic], table.cell(align: center)[P],
-  [Alessandro Rasia dal Polo], table.cell(align: center)[P],
-  [Sara Stefani], table.cell(align: center)[P],
-)
-
-#v(0.1cm)
-#text(size: 8.5pt, style: "italic")[Legenda: P = Presente · A = Assente]
-
-#v(0.4cm)
-
-// ==================== 2. ORDINE DEL GIORNO ====================
+// ==================== 1. ORDINE DEL GIORNO ====================
 = Ordine del giorno
 
 + Chiusura dello Sprint 1 della fase RTB, stato della documentazione e verbali esterni con Eggon S.r.l.
@@ -59,7 +37,7 @@
 + Specifiche e contratti API verso i servizi Nexum (adozione di Bruno e vincoli di sicurezza)
 + Avvio della stesura iniziale del Piano di Progetto e del Piano di Qualifica
 
-// ==================== 3. SVOLGIMENTO DELLA RIUNIONE ====================
+// ==================== 2. SVOLGIMENTO DELLA RIUNIONE ====================
 = Svolgimento della riunione
 
 == Chiusura dello Sprint 1 e stato della documentazione
@@ -119,14 +97,14 @@ Sara avvierà l'impostazione del Piano di Progetto, integrando la pianificazione
 
 Per l'architettura, la documentazione ufficiale per la fase RTB non ne prevede una descrizione dedicata: per ora resta documentazione interna a supporto dell'Analisi dei Requisiti e del POC.
 
-// ==================== 4. CONCLUSIONI ====================
+// ==================== 3. CONCLUSIONI ====================
 = Conclusioni
 
 La riunione ha ufficializzato la rotazione dei ruoli e l'avvio dello Sprint 2 della fase RTB. Le priorità immediate sono la consegna ad Eggon delle specifiche delle API Nexum e l'aggiornamento dell'Analisi dei Requisiti, insieme all'avvio del Piano di Progetto e del Piano di Qualifica.
 
 #pagebreak()
 
-// ==================== 5. DECISIONI E AZIONI NEL BACKLOG ====================
+// ==================== 4. DECISIONI E AZIONI NEL BACKLOG ====================
 = Decisioni e azioni nel Backlog
 
 #text(size: 10pt)[
@@ -137,12 +115,14 @@ La riunione ha ufficializzato la rotazione dei ruoli e l'avvio dello Sprint 2 de
   inset: 6pt,
   fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
   [*ID*], [*Decisione*], [*Azione*], [*Incaricato*], [*Scadenza*], table.cell(align: center)[*Issue*],
-  [VI\_2026-11-18.D1], [Redazione del verbale esterno dell'incontro con Eggon del 2026-11-17.], [Redigere il verbale esterno e inviarlo per la firma.], [Alessandro Rasia dal Polo, Sara Stefani], [2026-11-20], [#issue(77)],
-  [VI\_2026-11-18.D2], [Definizione dell'architettura del POC e dei contratti API Nexum, con invio a Eggon.], [Definire l'architettura del Proof of Concept e le specifiche dei contratti API verso NEXUM tramite Bruno, da trasmettere ad Eggon S.r.l.], [Alessandro Rasia dal Polo, Francesco Furin], [2026-11-25], [#issue(78)],
-  [VI\_2026-11-18.D3], [Setup repository e automazione PlantUML], [Predisporre la struttura dell'Analisi dei Requisiti, le milestone e il workflow PlantUML.], [Luka Lacic], [2026-11-25], [#issue(80)],
-  [VI\_2026-11-18.D4], [Aggiornamento Analisi dei Requisiti], [Aggiornare l'Analisi dei Requisiti (UC, requisiti funzionali, tabelle di tracciabilità, persistenza della sessione), recependo i chiarimenti ottenuti da Eggon.], [Nicola Bonetto, Jatin Bajaj], [2026-11-25], [#issue(81)],
-  [VI\_2026-11-18.D5], [Avvio della stesura strutturale del Piano di Progetto.], [Impostare la struttura del Piano di Progetto.], [Sara Stefani], [2026-11-25], [#issue(82)],
-  [VI\_2026-11-18.D6], [Avvio dello scheletro del Piano di Qualifica.], [Impostare lo scheletro del Piano di Qualifica e verificare le Pull Request aperte.], [Dorde Blagojevic], [2026-11-25], [#issue(83)],
-  [VI\_2026-11-18.D7], [Aggiornamento settimanale delle slide del Diario di Bordo.], [Aggiornare le slide del Diario di Bordo.], [Sara Stefani], [2026-11-22], [#issue(84)],
+  [VI\_2026-11-18.D1], [Redazione del verbale esterno dell'incontro con Eggon del 2026-11-17.], [Redigere il verbale esterno e inviarlo per la firma.], [Alessandro Rasia dal Polo], [2026-11-20], [#issue(77)],
+  [VI\_2026-11-18.D2], [Definizione dell'architettura del POC], [Definire l'architettura del Proof of Concept], [Alessandro Rasia dal Polo], [2026-11-25], [#issue(78)],
+  [VI\_2026-11-18.D3], [Definizione dei contratti API Nexum, con invio a Eggon.], [Definire le specifiche dei contratti API verso NEXUM tramite Bruno, da trasmettere ad Eggon S.r.l.], [Francesco Furin], [2026-11-25], [#issue(78)],
+  [VI\_2026-11-18.D4], [Setup repository e automazione PlantUML], [Predisporre la struttura dell'Analisi dei Requisiti, le milestone e il workflow PlantUML.], [Luka Lacic], [2026-11-25], [#issue(80)],
+  [VI\_2026-11-18.D5], [Aggiornamento requisiti nell'AdR], [Aggiornare l'Analisi dei Requisiti (requisiti funzionali, tabelle di tracciabilità, persistenza della sessione), recependo i chiarimenti ottenuti da Eggon.], [Jatin Bajaj], [2026-11-25], [#issue(81)],
+  [VI\_2026-11-18.D6], [Aggiornamento Use Case nell'AdR], [Aggiornare l'Analisi dei Requisiti (UC), recependo i chiarimenti ottenuti da Eggon.], [Nicola Bonetto], [2026-11-25], [#issue(81)],
+  [VI\_2026-11-18.D7], [Avvio della stesura strutturale del Piano di Progetto.], [Impostare la struttura del Piano di Progetto.], [Sara Stefani], [2026-11-25], [#issue(82)],
+  [VI\_2026-11-18.D8], [Avvio dello scheletro del Piano di Qualifica.], [Impostare lo scheletro del Piano di Qualifica e verificare le Pull Request aperte.], [Dorde Blagojevic], [2026-11-25], [#issue(83)],
+  [VI\_2026-11-18.D9], [Aggiornamento settimanale delle slide del Diario di Bordo.], [Aggiornare le slide del Diario di Bordo.], [Sara Stefani], [2026-11-22], [#issue(84)],
 )
 ]

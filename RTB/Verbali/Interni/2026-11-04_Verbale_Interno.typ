@@ -4,52 +4,29 @@
   titolo: "Verbale del Quarto Incontro",
   tipo: "Verbale Interno",
   data: "2026-11-04",
-  versione: "v1.0.0",
-  ultima-modifica: "2026-11-15",
   ora-inizio: "15.00",
   ora-fine: "16.00",
   modalita: "Discord",
-  stato: "In redazione",
+  stato: "Approvato",
   redattore: "Nicola Bonetto",
   verificatore: "Sara Stefani",
-  esito-verifica: "In attesa"
-)
-
-// ==================== REGISTRO DELLE MODIFICHE ====================
-#registro-modifiche(
-  table.cell(align: center)[1.0.0], table.cell(align: center)[2026-11-15], [Approvazione per il rilascio], [Francesco Furin], [—],
-  table.cell(align: center)[0.2.0], table.cell(align: center)[2026-11-12], [Modificate "Normativa di Progetto" in "Norme di Progetto"], [Nicola Bonetto], [Sara Stefani],
-  table.cell(align: center)[0.1.0], table.cell(align: center)[2026-11-04], [Stesura iniziale del verbale], [Nicola Bonetto], [Sara Stefani],
+  esito-verifica: "Positivo",
+  partecipanti: (
+    ("Jatin Bajaj", "P"),
+    ("Dorde Blagojevic", "P"),
+    ("Nicola Bonetto", "P"),
+    ("Francesco Furin", "P"),
+    ("Luka Lacic", "P"),
+    ("Alessandro Rasia dal Polo", "P"),
+    ("Sara Stefani", "P"),
+  )
 )
 
 #pagebreak()
 #outline(title: "Indice")
 #pagebreak()
 
-// ==================== 1. PARTECIPANTI ====================
-= Partecipanti
-
-#table(
-  columns: (1fr, auto),
-  stroke: 0.5pt + rgb("#b5b5b5"),
-  inset: 6pt,
-  fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
-  [*Nome Cognome*], table.cell(align: center)[*Presenza*],
-  [Jatin Bajaj], table.cell(align: center)[P],
-  [Dorde Blagojevic], table.cell(align: center)[P],
-  [Nicola Bonetto], table.cell(align: center)[P],
-  [Francesco Furin], table.cell(align: center)[P],
-  [Luka Lacic], table.cell(align: center)[P],
-  [Alessandro Rasia dal Polo], table.cell(align: center)[P],
-  [Sara Stefani], table.cell(align: center)[P],
-)
-
-#v(0.1cm)
-#text(size: 8.5pt, style: "italic")[Legenda: P = Presente · A = Assente]
-
-#v(0.4cm)
-
-// ==================== 2. ORDINE DEL GIORNO ====================
+// ==================== 1. ORDINE DEL GIORNO ====================
 = Ordine del giorno
 
 + Contatti con Eggon: operazioni preliminari e canale Telegram
@@ -59,7 +36,7 @@
 + Divisione ufficiale dei ruoli e politica di rotazione
 + Sistemazione della firma e-mail e mail di test al professore
 
-// ==================== 3. SVOLGIMENTO DELLA RIUNIONE ====================
+// ==================== 2. SVOLGIMENTO DELLA RIUNIONE ====================
 = Svolgimento della riunione
 
 == Contatti con Eggon
@@ -100,14 +77,14 @@ La nuova firma, priva del logo e con i riferimenti al sito su GitHub Pages e all
 
 Per le Pull Request si è ribadito che l'autore la apre solo quando ritiene il lavoro concluso; il verificatore, se trova errori, la rifiuta indicando cosa correggere. È preferibile rifiutare più volte una PR piuttosto che aprirne altre per le correzioni, e la compilazione locale di Typst aiuta a individuare problemi come le pagine bianche.
 
-// ==================== 4. CONCLUSIONI ====================
+// ==================== 3. CONCLUSIONI ====================
 = Conclusioni
 
 La riunione ha ufficializzato i ruoli del primo sprint della fase RTB e confermato la rotazione bisettimanale. Le priorità sono il primo contatto con Eggon e la correzione del versionamento, a cui seguiranno le prime bozze di Glossario, Norme di Progetto e Analisi dei Requisiti.
 
 #pagebreak()
 
-// ==================== 5. DECISIONI E AZIONI NEL BACKLOG ====================
+// ==================== 4. DECISIONI E AZIONI NEL BACKLOG ====================
 = Decisioni e azioni nel Backlog
 
 #text(size: 10pt)[
@@ -126,6 +103,5 @@ La riunione ha ufficializzato i ruoli del primo sprint della fase RTB e conferma
   [VI\_2026-11-04.D6], [Aggiunta della sezione RTB al sito.], [Aggiornare GitHub Pages.], [Dorde Blagojevic], [2026-11-11], [#issue(63)],
   [VI\_2026-11-04.D7], [Aggiornamento dei README.], [Aggiornare il README del repository.], [Nicola Bonetto], [2026-11-11], [—],
   [VI\_2026-11-04.D8], [Aggiunta del campo Responsabile e rimozione del registro delle modifiche dall'indice.], [Modificare il template Typst di conseguenza.], [Dorde Blagojevic], [2026-11-11], [#issue(63)],
-  [VI\_2026-11-04.D9], [Riga di approvazione con il responsabile come autore alla versione x.0.0.], [Applicare la regola ai documenti dopo la revisione della candidatura.], [Intero gruppo], [—], [—],
 )
 ]
