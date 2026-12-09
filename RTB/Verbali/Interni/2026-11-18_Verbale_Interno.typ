@@ -11,6 +11,7 @@
   redattore: "Nicola Bonetto",
   verificatore: "Dorde Blagojevic",
   esito-verifica: "Positivo",
+  approvatore: "Sara Stefani",
   partecipanti: (
     ("Jatin Bajaj", "P"),
     ("Dorde Blagojevic", "P"),
@@ -119,8 +120,8 @@ La riunione ha ufficializzato la rotazione dei ruoli e l'avvio dello Sprint 2 de
   [VI\_2026-11-18.D2], [Definizione dell'architettura del POC], [Definire l'architettura del Proof of Concept], [Alessandro Rasia dal Polo], [2026-11-25], [#issue(78)],
   [VI\_2026-11-18.D3], [Definizione dei contratti API Nexum, con invio a Eggon.], [Definire le specifiche dei contratti API verso NEXUM tramite Bruno, da trasmettere ad Eggon S.r.l.], [Francesco Furin], [2026-11-25], [#issue(78)],
   [VI\_2026-11-18.D4], [Setup repository e automazione PlantUML], [Predisporre la struttura dell'Analisi dei Requisiti, le milestone e il workflow PlantUML.], [Luka Lacic], [2026-11-25], [#issue(80)],
-  [VI\_2026-11-18.D5], [Aggiornamento requisiti nell'AdR], [Aggiornare l'Analisi dei Requisiti (requisiti funzionali, tabelle di tracciabilità, persistenza della sessione), recependo i chiarimenti ottenuti da Eggon.], [Jatin Bajaj], [2026-11-25], [#issue(81)],
-  [VI\_2026-11-18.D6], [Aggiornamento Use Case nell'AdR], [Aggiornare l'Analisi dei Requisiti (UC), recependo i chiarimenti ottenuti da Eggon.], [Nicola Bonetto], [2026-11-25], [#issue(81)],
+  [VI\_2026-11-18.D5], [Aggiornamento requisiti in AdR], [Aggiornare l'Analisi dei Requisiti (requisiti funzionali, tabelle di tracciabilità, persistenza della sessione), recependo i chiarimenti ottenuti da Eggon.], [Jatin Bajaj], [2026-11-25], [#issue(81)],
+  [VI\_2026-11-18.D6], [Aggiornamento Use Case in AdR], [Aggiornare l'Analisi dei Requisiti (UC), recependo i chiarimenti ottenuti da Eggon.], [Nicola Bonetto], [2026-11-25], [#issue(81)],
   [VI\_2026-11-18.D7], [Avvio della stesura strutturale del Piano di Progetto.], [Impostare la struttura del Piano di Progetto.], [Sara Stefani], [2026-11-25], [#issue(82)],
   [VI\_2026-11-18.D8], [Avvio dello scheletro del Piano di Qualifica.], [Impostare lo scheletro del Piano di Qualifica e verificare le Pull Request aperte.], [Dorde Blagojevic], [2026-11-25], [#issue(83)],
   [VI\_2026-11-18.D9], [Aggiornamento settimanale delle slide del Diario di Bordo.], [Aggiornare le slide del Diario di Bordo.], [Sara Stefani], [2026-11-22], [#issue(84)],

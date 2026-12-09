@@ -11,6 +11,7 @@
   redattore: "Nicola Bonetto",
   verificatore: "Sara Stefani",
   esito-verifica: "Positivo",
+  approvatore: "Francesco Furin",
   partecipanti: (
     ("Jatin Bajaj", "P"),
     ("Dorde Blagojevic", "P"),
