@@ -124,7 +124,7 @@ Il gruppo ha deciso di creare un repository separato per il PoC, destinato al so
 Il gruppo ha discusso l'organizzazione del periodo della sessione invernale, che il Prof. Vardanega richiede di esporre nel Diario di Bordo:
 - entro le vacanze di Natale i documenti principali (Analisi dei Requisiti, Norme di Progetto e gli altri documenti RTB) devono essere in gran parte completati;
 - a gennaio le attività si concentrano sulla verifica dei documenti, sul completamento del PoC e sulla preparazione della presentazione RTB e della lettera di presentazione;
-- lo studio dell'integrazione con NEXUM, utile in vista dell'MVP, viene rimandato a dopo l'esito della revisione RTB;
+- lo studio dell'integrazione con NEXUM, utile in vista del MVP, viene rimandato a dopo l'esito della revisione RTB;
 - il gruppo valuta di richiedere un ricevimento al Prof. Cardin per discutere i casi d'uso e la formulazione dei requisiti non funzionali.
 
 // ==================== 3. CONCLUSIONI ====================
