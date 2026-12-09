@@ -53,6 +53,40 @@ SVG_VERBALE_ICON = (
 )
 
 
+def _is_lettera_presentazione(name: str) -> bool:
+    """Identifica la Lettera di Presentazione dal nome file o stem."""
+    return bool(re.search(r"Lettera_di_Presentazione", name, re.IGNORECASE))
+
+
+def _find_typ_source(phase_root: str, logical_base: str) -> str | None:
+    """Individua l'eventuale sorgente Typst corrispondente al documento."""
+    candidates = [
+        os.path.join(phase_root, f"{logical_base}.typ"),
+        os.path.join(phase_root, logical_base, f"{logical_base}.typ"),
+    ]
+    return next((p for p in candidates if os.path.isfile(p)), None)
+
+
+def _build_lettera_featured_html(lettera_href: str, preview_rel_path: str) -> str:
+    """Genera la card apicale in evidenza per la Lettera di Presentazione."""
+    return (
+        f'        <!-- Lettera di Presentazione -->\n'
+        f'        <div class="candidatura-featured">\n'
+        f'          <a href="{lettera_href}" target="_blank" rel="noopener noreferrer" class="doc-featured-card" aria-label="Apri Lettera di Presentazione PDF">\n'
+        f'            <img src="{preview_rel_path}" alt="Anteprima Lettera di Presentazione" class="doc-thumb doc-thumb-lg" loading="lazy">\n'
+        f'            <div class="doc-featured-main">\n'
+        f'              <h3 class="doc-featured-title">Lettera di Presentazione</h3>\n'
+        f'              <p class="doc-featured-desc">Contenuti della consegna e stato di avanzamento</p>\n'
+        f'              <span class="doc-format-label">PDF</span>\n'
+        f'            </div>\n'
+        f'            <div class="doc-featured-right">\n'
+        f'              {SVG_DOC_ICON}\n'
+        f'            </div>\n'
+        f'          </a>\n'
+        f'        </div>'
+    )
+
+
 def detect_active_phase(root_dir: str, override_phase: str | None = None) -> tuple[str, list[str]]:
     """
     Rileva la fase attiva del progetto secondo la pila: candidatura > rtb > pb.
@@ -134,6 +168,10 @@ def build_candidatura_section(site_dir: str, root_dir: str, is_archived: bool = 
         preview_out = os.path.join(assets_docs_dir, "lettera_presentazione_preview.png")
         render_pdf_first_page(lettera_pdf, preview_out)
 
+    lettera_block_html = _build_lettera_featured_html(
+        lettera_href, "assets/docs/lettera_presentazione_preview.png"
+    )
+
     # 2. Valutazione Capitolati
     valutazione_pdf = find_pdf_in_dirs(r".*Valutazione_dei_Capitolati.*\.pdf$", search_dirs)
     valutazione_ver = "v1.0.0"
@@ -189,20 +227,7 @@ def build_candidatura_section(site_dir: str, root_dir: str, is_archived: bool = 
     int_html = build_verbali_html(int_metas, "Candidatura", "Interni")
 
     inner_html = (
-        f'        <!-- Lettera di Presentazione -->\n'
-        f'        <div class="candidatura-featured">\n'
-        f'          <a href="{lettera_href}" target="_blank" rel="noopener noreferrer" class="doc-featured-card" aria-label="Apri Lettera di Presentazione PDF">\n'
-        f'            <img src="assets/docs/lettera_presentazione_preview.png" alt="Anteprima Lettera di Presentazione" class="doc-thumb doc-thumb-lg" loading="lazy">\n'
-        f'            <div class="doc-featured-main">\n'
-        f'              <h3 class="doc-featured-title">Lettera di Presentazione</h3>\n'
-        f'              <p class="doc-featured-desc">Contenuti della consegna e stato di avanzamento</p>\n'
-        f'              <span class="doc-format-label">PDF</span>\n'
-        f'            </div>\n'
-        f'            <div class="doc-featured-right">\n'
-        f'              {SVG_DOC_ICON}\n'
-        f'            </div>\n'
-        f'          </a>\n'
-        f'        </div>\n\n'
+        f'{lettera_block_html}\n\n'
         f'        <!-- Sottosezione: Documenti -->\n'
         f'        <div class="subsection-block">\n'
         f'          <div class="subsection-header">\n'
@@ -265,7 +290,7 @@ def build_candidatura_section(site_dir: str, root_dir: str, is_archived: bool = 
             f'          <h2 class="section-title">{meta["title"]}</h2>\n'
             f'          <p class="section-subtitle">\n'
             f'            {meta["subtitle"]}\n'
-            f'          </p>\n'
+            f'          </p>'
             f'        </div>\n\n'
             f'{inner_html}\n'
             f'      </section>'
@@ -274,11 +299,39 @@ def build_candidatura_section(site_dir: str, root_dir: str, is_archived: bool = 
         return build_archived_phase_card("candidatura", meta["title"], inner_html)
 
 
+def _render_doc_cards(doc_metas: list[dict], folder: str, empty_comment: str) -> str:
+    """Costruisce la griglia di card compatte per un gruppo di documenti (Esterni o Interni)."""
+    if not doc_metas:
+        return empty_comment
+
+    cards = []
+    for meta_d in doc_metas:
+        fname = meta_d["filename"]
+        if fname.endswith(".typ"):
+            fname = fname[:-4] + ".pdf"
+        title = meta_d.get("title") or re.sub(r"_v\d+\.\d+\.\d+$", "", fname[:-4]).replace("_", " ")
+        card = (
+            f'            <a href="{folder}/{fname}" target="_blank" rel="noopener noreferrer" class="doc-compact-card" aria-label="Apri {title} PDF">\n'
+            f'              <div class="doc-compact-body">\n'
+            f'                <h4 class="doc-compact-title">{title}</h4>\n'
+            f'                <span class="doc-format-label">{meta_d["version"]} · PDF</span>\n'
+            f'              </div>\n'
+            f'              <div class="doc-compact-right">\n'
+            f'                {SVG_DOC_ICON}\n'
+            f'              </div>\n'
+            f'            </a>'
+        )
+        cards.append(card)
+    return "\n".join(cards)
+
+
 def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_archived: bool = False) -> str:
     """Costruisce una sezione dinamica generica per fasi successive (RTB o PB)."""
     meta = PHASE_META[phase_id]
     folder = meta["folder"]
     phase_root = os.path.join(root_dir, folder)
+    assets_docs_dir = os.path.join(site_dir, "assets", "docs")
+    os.makedirs(assets_docs_dir, exist_ok=True)
 
     # Scansione Verbali Esterni ed Interni della fase
     ext_dirs = [
@@ -297,27 +350,23 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
     int_metas.sort(key=lambda x: x["date"], reverse=True)
     int_html = build_verbali_html(int_metas, folder, "Interni")
 
-    # Versionamento PDF nello staging
+    # Versionamento PDF nello staging (esclusa la Lettera di Presentazione)
     phase_site_dir = os.path.join(site_dir, folder)
     os.makedirs(phase_site_dir, exist_ok=True)
     pdf_groups = {}
     for fname in os.listdir(phase_site_dir):
         if not fname.lower().endswith(".pdf") or fname.startswith("."):
             continue
+        if _is_lettera_presentazione(fname):
+            continue
         logical_base = re.sub(r"(?:_v\d+\.\d+\.\d+)+$", "", fname[:-4])
         pdf_groups.setdefault(logical_base, []).append(fname)
 
     for logical_base, names in pdf_groups.items():
-        # Priorità alla versione Typst
-        typ_candidates = [
-            os.path.join(phase_root, f"{logical_base}.typ"),
-            os.path.join(phase_root, logical_base, f"{logical_base}.typ"),
-        ]
-        typ_path = next((p for p in typ_candidates if os.path.isfile(p)), None)
+        typ_path = _find_typ_source(phase_root, logical_base)
         if typ_path:
             version = extract_metadata_from_typ(typ_path)["version"]
         else:
-            # Versione da nome file o copertina
             versioned = [n for n in names if re.search(r"_v\d+\.\d+\.\d+\.pdf$", n)]
             if versioned:
                 latest = max(versioned, key=lambda n: tuple(map(int, re.search(r"_v(\d+)\.(\d+)\.(\d+)\.pdf$", n).groups())))
@@ -336,7 +385,6 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
         target_path = os.path.join(phase_site_dir, target_name)
         unversioned_name = f"{logical_base}.pdf"
 
-        # Selezione del PDF corrente
         if unversioned_name in names:
             current_name = unversioned_name
         elif target_name in names:
@@ -349,14 +397,32 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
         current_path = os.path.join(phase_site_dir, current_name)
         if current_path != target_path:
             os.replace(current_path, target_path)
-        # Rimozione duplicati nello staging
         for old_name in names:
             old_path = os.path.join(phase_site_dir, old_name)
             if old_path != target_path and os.path.exists(old_path):
                 os.remove(old_path)
         print(f"    [PDF] {folder}/{target_name}")
 
-    # Deduplicazione PDF e sorgenti Typst
+    # Ricerca Lettera di Presentazione della fase (posizione apicale sopra l'involucro)
+    lettera_search_dirs = [phase_site_dir, phase_root]
+    lettera_pdf = find_pdf_in_dirs(r".*Lettera_di_Presentazione.*\.pdf$", lettera_search_dirs)
+    lettera_block_html = ""
+    if lettera_pdf:
+        lettera_fname = os.path.basename(lettera_pdf)
+        lettera_target = os.path.join(phase_site_dir, lettera_fname)
+        if os.path.abspath(lettera_pdf) != os.path.abspath(lettera_target):
+            try:
+                shutil.copy2(lettera_pdf, lettera_target)
+            except Exception:
+                pass
+        preview_name = f"lettera_presentazione_{phase_id}_preview.png"
+        preview_out = os.path.join(assets_docs_dir, preview_name)
+        render_pdf_first_page(lettera_target if os.path.isfile(lettera_target) else lettera_pdf, preview_out)
+        lettera_block_html = _build_lettera_featured_html(
+            f"{folder}/{lettera_fname}", f"assets/docs/{preview_name}"
+        )
+
+    # Deduplicazione PDF e sorgenti Typst e separazione Esterni / Interni
     doc_search_dirs = [phase_site_dir, phase_root]
     raw_doc_paths = list_documents_in_dirs(doc_search_dirs)
     doc_by_name = {}
@@ -364,43 +430,67 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
         if "Verbali" in os.path.normpath(path).split(os.sep):
             continue
         stem = os.path.splitext(os.path.basename(path))[0]
+        if _is_lettera_presentazione(stem):
+            continue
         logical_base = re.sub(r"(?:_v\d+\.\d+\.\d+)+$", "", stem)
         if logical_base not in doc_by_name:
             doc_by_name[logical_base] = path
 
-    doc_metas = [extract_metadata(path) for path in doc_by_name.values()]
+    doc_metas = []
+    for logical_base, path in doc_by_name.items():
+        meta_d = extract_metadata(path)
+        # Se il documento è un PDF ma esiste anche il sorgente .typ, leggi uso/titolo dal .typ
+        if path.endswith(".pdf"):
+            typ_path = _find_typ_source(phase_root, logical_base)
+            if typ_path:
+                typ_meta = extract_metadata_from_typ(typ_path)
+                meta_d["uso"] = typ_meta["uso"]
+                if typ_meta.get("title"):
+                    meta_d["title"] = typ_meta["title"]
+        doc_metas.append(meta_d)
+
     doc_metas.sort(key=lambda x: (x["date"], x["version"]), reverse=True)
 
-    docs_cards = []
-    for meta_d in doc_metas:
-        fname = meta_d["filename"]
-        if fname.endswith(".typ"):
-            fname = fname[:-4] + ".pdf"
-        title = meta_d.get("title") or re.sub(r"_v\d+\.\d+\.\d+$", "", fname[:-4]).replace("_", " ")
-        card = (
-            f'            <a href="{folder}/{fname}" target="_blank" rel="noopener noreferrer" class="doc-compact-card" aria-label="Apri {title} PDF">\n'
-            f'              <div class="doc-compact-body">\n'
-            f'                <h4 class="doc-compact-title">{title}</h4>\n'
-            f'                <span class="doc-format-label">{meta_d["version"]} · PDF</span>\n'
-            f'              </div>\n'
-            f'              <div class="doc-compact-right">\n'
-            f'                {SVG_DOC_ICON}\n'
-            f'              </div>\n'
-            f'            </a>'
-        )
-        docs_cards.append(card)
+    esterni_metas = [d for d in doc_metas if d.get("uso", "Esterno").lower() == "esterno"]
+    interni_metas = [d for d in doc_metas if d.get("uso", "Esterno").lower() == "interno"]
 
-    docs_cards_html = "\n".join(docs_cards) if docs_cards else '<!-- In attesa di rilascio documenti -->'
+    esterni_cards_html = _render_doc_cards(
+        esterni_metas, folder, '            <!-- In attesa di rilascio documenti esterni -->'
+    )
+    interni_cards_html = _render_doc_cards(
+        interni_metas, folder, '            <!-- In attesa di rilascio documenti interni -->'
+    )
 
-    inner_html = (
+    sections_blocks = []
+    if lettera_block_html:
+        sections_blocks.append(lettera_block_html)
+
+    sections_blocks.append(
+        f'        <!-- Sottosezione: Documenti Esterni -->\n'
         f'        <div class="subsection-block">\n'
         f'          <div class="subsection-header">\n'
-        f'            <h3 class="subsection-title">Documenti Formali</h3>\n'
+        f'            <h3 class="subsection-title">Documenti Esterni</h3>\n'
         f'          </div>\n'
         f'          <div class="docs-grid-two">\n'
-        f'{docs_cards_html}\n'
+        f'{esterni_cards_html}\n'
         f'          </div>\n'
-        f'        </div>\n\n'
+        f'        </div>'
+    )
+
+    sections_blocks.append(
+        f'        <!-- Sottosezione: Documenti Interni -->\n'
+        f'        <div class="subsection-block">\n'
+        f'          <div class="subsection-header">\n'
+        f'            <h3 class="subsection-title">Documenti Interni</h3>\n'
+        f'          </div>\n'
+        f'          <div class="docs-grid-two">\n'
+        f'{interni_cards_html}\n'
+        f'          </div>\n'
+        f'        </div>'
+    )
+
+    sections_blocks.append(
+        f'        <!-- Sottosezione: Verbali -->\n'
         f'        <div class="subsection-block">\n'
         f'          <div class="subsection-header">\n'
         f'            <h3 class="subsection-title">Verbali</h3>\n'
@@ -421,6 +511,8 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
         f'          </div>\n'
         f'        </div>'
     )
+
+    inner_html = "\n\n".join(sections_blocks)
 
     if not is_archived:
         return (

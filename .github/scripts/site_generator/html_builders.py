@@ -16,19 +16,22 @@ SVG_SLIDE_ICON = (
 )
 
 
-def build_navbar_html(active_phase: str, archived_phases: list[str]) -> str:
+def build_navbar_html(active_phase: str, archived_phases: list[str], prefix: str = "") -> str:
     """Genera i collegamenti della barra di navigazione dinamica."""
     active_title = PHASE_META[active_phase]["tag"]
+    glossario_href = f"{prefix}glossario/glossario.html" if not prefix else "glossario.html"
+
     links = [
-        f'          <li>\n            <a href="#{active_phase}" class="nav-item-link" data-section="{active_phase}">{active_title}</a>\n          </li>',
-        '          <li>\n            <a href="#diapositive" class="nav-item-link" data-section="diapositive">Diapositive</a>\n          </li>',
-        '          <li>\n            <a href="./glossario/glossario.html" target="_blank" rel="noopener noreferrer" class="nav-item-link" data-section="glossario">Glossario</a>\n          </li>',    ]
+        f'          <li>\n            <a href="{prefix}#{active_phase}" class="nav-item-link" data-section="{active_phase}">{active_title}</a>\n          </li>',
+        f'          <li>\n            <a href="{prefix}#diapositive" class="nav-item-link" data-section="diapositive">Diapositive</a>\n          </li>',
+        f'          <li>\n            <a href="./glossario/glossario.html" target="_blank" rel="noopener noreferrer" class="nav-item-link" data-section="glossario">Glossario</a>\n          </li>',
+    ]
     if archived_phases:
         links.append(
-            '          <li>\n            <a href="#archivio" class="nav-item-link" data-section="archivio">Archivio</a>\n          </li>'
+            f'          <li>\n            <a href="{prefix}#archivio" class="nav-item-link" data-section="archivio">Archivio</a>\n          </li>'
         )
     links.append(
-        '          <li>\n            <a href="#about" class="nav-item-link" data-section="about">About</a>\n          </li>'
+        f'          <li>\n            <a href="{prefix}#about" class="nav-item-link" data-section="about">About</a>\n          </li>'
     )
     links_html = "\n".join(links)
 
@@ -87,8 +90,13 @@ def update_section(content: str, marker_name: str, new_html: str) -> str:
         return content
 
 
-def update_glossario_page(site_dir: str, last_update_html: str) -> None:
-    """Aggiorna i blocchi dinamici in glossario.html se presente."""
+def update_glossario_page(
+    site_dir: str,
+    last_update_html: str,
+    active_phase: str | None = None,
+    archived_phases: list[str] | None = None,
+) -> None:
+    """Aggiorna navbar (se presente) e timestamp di rilascio in glossario.html."""
     glossario_candidates = [
         os.path.join(site_dir, "glossario", "glossario.html"),
         os.path.join(site_dir, "glossario.html"),
@@ -99,6 +107,12 @@ def update_glossario_page(site_dir: str, last_update_html: str) -> None:
 
     with open(glossario_path, "r", encoding="utf-8") as f:
         glossario_html = f.read()
+
+    if active_phase is not None and archived_phases is not None and "<!-- DYNAMIC:NAVBAR_START -->" in glossario_html:
+        is_nested = os.path.basename(os.path.dirname(glossario_path)) == "glossario"
+        prefix = "../index.html" if is_nested else "index.html"
+        navbar_html = build_navbar_html(active_phase, archived_phases, prefix=prefix)
+        glossario_html = update_section(glossario_html, "NAVBAR", navbar_html)
 
     glossario_html = update_section(glossario_html, "LAST_UPDATE", last_update_html)
 

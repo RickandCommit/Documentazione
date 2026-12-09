@@ -1,5 +1,5 @@
 """
-metadata.py — Estrazione di metadati da PDF e sorgenti Typst e ricerca documenti.
+metadata.py ‚Äî Estrazione di metadati da PDF e sorgenti Typst e ricerca documenti.
 """
 
 import os
@@ -18,8 +18,21 @@ COMPANY_NAMES = [
 ]
 
 
+def _extract_uso(text: str, filename: str = "") -> str:
+    """Rileva la destinazione d'uso ('Esterno' o 'Interno') dal testo Typst/PDF o dal nome file."""
+    uso_match = re.search(r'uso\s*:\s*"(Esterno|Interno)"', text, re.IGNORECASE)
+    if not uso_match:
+        uso_match = re.search(r' Uso\s*:?\s*(Esterno|Interno) ', text, re.IGNORECASE)
+    if uso_match:
+        return uso_match.group(1).capitalize()
+
+    if "norme_di_progetto" in filename.lower() or "norme di progetto" in filename.lower():
+        return "Interno"
+    return "Esterno"
+
+
 def extract_metadata_from_pdf(pdf_path: str) -> dict:
-    """Estrae testo, data, versione e metadati da un file PDF."""
+    """Estrae testo, data, versione, uso e metadati da un file PDF."""
     filename = os.path.basename(pdf_path)
     text = ""
     try:
@@ -53,6 +66,7 @@ def extract_metadata_from_pdf(pdf_path: str) -> dict:
             break
 
     is_signed = "firmato" in filename.lower() or "firmato" in text.lower()
+    uso = _extract_uso(text, filename)
 
     return {
         "filename": filename,
@@ -61,12 +75,13 @@ def extract_metadata_from_pdf(pdf_path: str) -> dict:
         "version": version,
         "company": company,
         "is_signed": is_signed,
+        "uso": uso,
         "text": text,
     }
 
 
 def extract_metadata_from_typ(typ_path: str) -> dict:
-    """Estrae testo, data, versione e metadati da un sorgente Typst (.typ)."""
+    """Estrae testo, data, versione, uso e metadati da un sorgente Typst (.typ)."""
     filename = os.path.basename(typ_path)
     text = ""
     try:
@@ -105,6 +120,9 @@ def extract_metadata_from_typ(typ_path: str) -> dict:
     title_match = re.search(r'titolo:\s*"([^"]+)"', text)
     title = title_match.group(1) if title_match else ""
 
+    # Uso dichiarato nel template (uso: "Esterno" | "Interno")
+    uso = _extract_uso(text, filename)
+
     return {
         "filename": pdf_filename,
         "path": typ_path,
@@ -112,6 +130,7 @@ def extract_metadata_from_typ(typ_path: str) -> dict:
         "version": version,
         "company": company,
         "is_signed": is_signed,
+        "uso": uso,
         "text": text,
         "title": title,
     }

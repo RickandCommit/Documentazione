@@ -93,8 +93,13 @@ def generate(site_dir: str, root_dir: str, phase_override: str | None = None):
     with open(index_html_path, "w", encoding="utf-8") as f:
         f.write(html_content)
 
-    # 7. Aggiornamento timestamp in glossario.html (se presente)
-    update_glossario_page(site_dir, last_update_html)
+    # 7. Aggiornamento navbar e timestamp in glossario.html (se presente)
+    update_glossario_page(
+        site_dir,
+        last_update_html,
+        active_phase=active_phase,
+        archived_phases=archived_phases,
+    )
 
     print(f"[*] Sito aggiornato con successo: {index_html_path}")
 
