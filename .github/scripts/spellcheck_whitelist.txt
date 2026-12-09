@@ -186,3 +186,10 @@ setup
 Setup
 baseline
 bisettimanali
+Knowledge
+Base
+Notion
+warning
+idempotenza
+naming
+paginato
