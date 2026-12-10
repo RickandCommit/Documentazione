@@ -17,7 +17,8 @@ UC6 -- nexum
 UC6 <.. UC6_4 : <<extend>>
 note on link
 Duplicato esatto, dati non validi,
-profilo presenze incompleto o errore tecnico persistente
+profilo presenze incompleto, anteprima non più corrispondente
+o errore tecnico persistente
 end note
 
 @enduml

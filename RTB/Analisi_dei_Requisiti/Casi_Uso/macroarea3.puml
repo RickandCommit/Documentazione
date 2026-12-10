@@ -8,7 +8,7 @@ actor "Servizi NEXUM" as nexum
 rectangle "NEXUM Concierge" {
     usecase "UC4: Consultazione dati personali, ferie e permessi" as UC4
     usecase "UC4.1: Visualizzazione errore recupero dati personali" as UC4_1
-    usecase "UC4.2: Visualizzazione indisponibilità funzionale dei saldi" as UC4_2
+    usecase "UC4.2: Visualizzazione indisponibilità funzionale di saldi o riepilogo assenze" as UC4_2
     usecase "UC5: Consultazione stato richieste presentate" as UC5
     usecase "UC5.1: Visualizzazione errore recupero stato richieste" as UC5_1
 }
