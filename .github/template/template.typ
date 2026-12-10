@@ -1,7 +1,16 @@
 // Template ufficiale del gruppo RickandCommit — Ingegneria del Software (UniPD)
 // Repository: RickandCommit/Documentazione
 
-#let issue(n) = link("https://github.com/RickandCommit/Documentazione/issues/" + str(n))[#text(fill: rgb("#0969da"))[#underline[\##n]]]
+#let repo-doc = "Documentazione"
+#let repo-poc = "PoC---Concierge"
+
+#let issue-in(repo, n) = link(
+  "https://github.com/RickandCommit/" + str(repo) + "/issues/" + str(n)
+)[#text(fill: rgb("#0969da"))[#underline[\##n]]]
+
+#let issue(n, repo: repo-doc) = issue-in(repo, n)
+#let poc-issue(n) = issue-in(repo-poc, n)
+
 #let nessuna = [Nessuna azione operativa.]
 #let gloss(termine) = [#termine#super[G]]
 
