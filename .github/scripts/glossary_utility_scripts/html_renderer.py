@@ -1,5 +1,5 @@
 """
-html_renderer.py — Generazione dei frammenti HTML (barra A-Z, card termini)
+html_renderer.py — Generazione dei frammenti HTML (barra A-Z, voci glossario)
 e scrittura di glossario.html statico.
 """
 
@@ -32,7 +32,7 @@ def build_glossary_html_fragments(entries: list[GlossaryEntry]) -> tuple[str, st
     Costruisce:
     1. meta_html (badge totale termini)
     2. alpha_html (barra alfabetica A-Z)
-    3. sections_html (sezioni A-Z con card dei termini)
+    3. sections_html (sezioni A-Z con voci leggibili)
     """
     sorted_entries = sorted(entries, key=lambda e: sort_key(e.primary_term))
     total = len(sorted_entries)
@@ -70,7 +70,7 @@ def build_glossary_html_fragments(entries: list[GlossaryEntry]) -> tuple[str, st
         if letter not in grouped:
             continue
         sec_id = "sec-other" if letter == "#" else f"sec-{letter.lower()}"
-        cards: list[str] = []
+        items_html: list[str] = []
         for item in grouped[letter]:
             aliases_html = ""
             if item.aliases:
@@ -81,27 +81,31 @@ def build_glossary_html_fragments(entries: list[GlossaryEntry]) -> tuple[str, st
 
             def_html = _format_definition_html(item.definition)
             search_blob = html.escape(" ".join(item.all_forms + [item.definition]).lower())
+            anchor_id = html.escape(item.anchor)
 
-            card = (
-                f'          <article id="{item.anchor}" class="glossary-card" data-term="{html.escape(item.primary_term.lower())}" data-search="{search_blob}">\n'
-                f'            <div class="glossary-card-header">\n'
-                f'              <h3 class="glossary-term-title">{html.escape(item.primary_term)}</h3>\n'
-                f'            </div>{aliases_html}\n'
-                f'            <div class="glossary-card-body">\n'
+            entry_html = (
+                f'          <article id="{anchor_id}" class="glossary-item" data-term="{html.escape(item.primary_term.lower())}" data-search="{search_blob}">\n'
+                f'            <div class="glossary-item-meta">\n'
+                f'              <div class="glossary-item-heading">\n'
+                f'                <h3 class="glossary-term-title"><a class="glossary-term-link" href="#{anchor_id}">{html.escape(item.primary_term)}</a></h3>\n'
+                f'                <button type="button" class="glossary-copy-link" data-anchor="#{anchor_id}" aria-label="Copia link diretto a {html.escape(item.primary_term)}" title="Copia link diretto">#</button>\n'
+                f'              </div>{aliases_html}\n'
+                f'            </div>\n'
+                f'            <div class="glossary-item-body">\n'
                 f'              {def_html}\n'
                 f'            </div>\n'
                 f'          </article>'
             )
-            cards.append(card)
+            items_html.append(entry_html)
 
         section = (
             f'        <section id="{sec_id}" class="glossary-letter-section" data-letter="{letter}">\n'
             f'          <div class="subsection-header glossary-letter-header">\n'
             f'            <h2 class="subsection-title glossary-letter-title">{letter}</h2>\n'
-            f'            <span class="doc-format-label">{len(cards)}</span>\n'
+            f'            <span class="doc-format-label glossary-letter-count">{len(items_html)}</span>\n'
             f'          </div>\n'
-            f'          <div class="glossary-cards-grid">\n'
-            + "\n".join(cards)
+            f'          <div class="glossary-items-list">\n'
+            + "\n".join(items_html)
             + '\n          </div>\n'
             f'        </section>'
         )
