@@ -150,10 +150,28 @@ def test_typst_compilation(root_dir: str) -> list[str]:
     return errors
 
 
+def run_verbali_gate(root_dir: str, strict_spelling: bool = False) -> list[str]:
+    """Esegue il gate sui verbali RTB/PB tramite check_verbali.py."""
+    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_verbali.py")
+    if not os.path.isfile(script_path):
+        return []
+    cmd = [sys.executable, script_path, "--root-dir", root_dir]
+    if strict_spelling:
+        cmd.append("--strict-spelling")
+    res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if res.stdout:
+        print(res.stdout.rstrip())
+    if res.returncode != 0:
+        return [f"[GATE VERBALI] Controllo template/refusi sui verbali non superato (exit code {res.returncode})."]
+    return []
+
+
 def main():
     parser = argparse.ArgumentParser(description="Validatore convenzioni e naming RickandCommit.")
     parser.add_argument("--root-dir", default=".", help="Root directory del repository")
     parser.add_argument("--skip-typst", action="store_true", help="Salta la compilazione Typst")
+    parser.add_argument("--skip-verbali", action="store_true", help="Salta il gate template e refusi sui verbali")
+    parser.add_argument("--strict-spelling", action="store_true", help="Rende bloccanti i possibili refusi ortografici")
     args = parser.parse_args()
 
     root_dir = os.path.abspath(args.root_dir)
@@ -165,7 +183,7 @@ def main():
     all_errors = []
 
     # 1. Controllo caratteri vietati
-    print("[1/3] Controllo assenza spazi e caratteri non-ASCII...")
+    print("[1/4] Controllo assenza spazi e caratteri non-ASCII...")
     char_errors = check_forbidden_characters(root_dir)
     all_errors.extend(char_errors)
     if not char_errors:
@@ -175,7 +193,7 @@ def main():
             print(f"      {err}")
 
     # 2. Controllo naming e convenzioni cartelle
-    print("[2/3] Controllo alberatura cartelle e convenzioni naming...")
+    print("[2/4] Controllo alberatura cartelle e convenzioni naming...")
     struct_errors = check_directory_structure(root_dir)
     all_errors.extend(struct_errors)
     if not struct_errors:
@@ -186,7 +204,7 @@ def main():
 
     # 3. Compilazione Typst
     if not args.skip_typst:
-        print("[3/3] Controllo compilazione Typst con template condiviso...")
+        print("[3/4] Controllo compilazione Typst con template condiviso...")
         typst_errors = test_typst_compilation(root_dir)
         all_errors.extend(typst_errors)
         if not typst_errors:
@@ -195,7 +213,15 @@ def main():
             for err in typst_errors:
                 print(f"      {err}")
     else:
-        print("[3/3] Compilazione Typst saltata (--skip-typst).")
+        print("[3/4] Compilazione Typst saltata (--skip-typst).")
+
+    # 4. Gate verbali (template & refusi)
+    if not args.skip_verbali:
+        print("[4/4] Gate verbali (template, struttura e refusi)...")
+        verbali_errors = run_verbali_gate(root_dir, strict_spelling=args.strict_spelling)
+        all_errors.extend(verbali_errors)
+    else:
+        print("[4/4] Gate verbali saltato (--skip-verbali).")
 
     print("-" * 60)
     if all_errors:
