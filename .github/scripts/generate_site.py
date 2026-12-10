@@ -167,6 +167,10 @@ def extract_metadata_from_typ(typ_path: str) -> dict:
     is_signed = "firmato" in filename.lower()
     pdf_filename = filename[:-4] + ".pdf"
 
+    # Titolo dichiarato nel template (titolo: "...")
+    title_match = re.search(r'titolo:\s*"([^"]+)"', text)
+    title = title_match.group(1) if title_match else ""
+
     return {
         "filename": pdf_filename,
         "path": typ_path,
@@ -175,6 +179,7 @@ def extract_metadata_from_typ(typ_path: str) -> dict:
         "company": company,
         "is_signed": is_signed,
         "text": text,
+        "title": title,
     }
 
 
@@ -261,7 +266,7 @@ def detect_active_phase(root_dir: str, override_phase: str | None = None) -> tup
 
 def build_navbar_html(active_phase: str, archived_phases: list[str]) -> str:
     """Genera i collegamenti della barra di navigazione dinamica."""
-    active_title = PHASE_META[active_phase]["title"].split(" (")[0]
+    active_title = PHASE_META[active_phase]["tag"]
     links = [
         f'          <li>\n            <a href="#{active_phase}" class="nav-item-link" data-section="{active_phase}">{active_title}</a>\n          </li>',
         '          <li>\n            <a href="#diapositive" class="nav-item-link" data-section="diapositive">Diapositive</a>\n          </li>',
@@ -471,15 +476,7 @@ def build_candidatura_section(site_dir: str, root_dir: str, is_archived: bool = 
             f'      </section>'
         )
     else:
-        return (
-            f'        <div class="archive-phase-card" id="archive-candidatura">\n'
-            f'          <div class="archive-phase-header">\n'
-            f'            <h3 class="archive-phase-title">{meta["title"]}</h3>\n'
-            f'            <span class="archive-phase-badge">{meta["tag"]}</span>\n'
-            f'          </div>\n'
-            f'{inner_html}\n'
-            f'        </div>'
-        )
+        return build_archived_phase_card("candidatura", meta["title"], inner_html)
 
 
 def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_archived: bool = False) -> str:
@@ -505,17 +502,78 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
     int_metas.sort(key=lambda x: x["date"], reverse=True)
     int_html = build_verbali_html(int_metas, folder, "Interni")
 
-    # Documenti principali della fase (LIFO e deduplicati tra .pdf e .typ)
-    doc_search_dirs = [
-        os.path.join(site_dir, folder),
-        phase_root,
-    ]
+    # Versionamento PDF nello staging
+    phase_site_dir = os.path.join(site_dir, folder)
+    os.makedirs(phase_site_dir, exist_ok=True)
+    pdf_groups = {}
+    for fname in os.listdir(phase_site_dir):
+        if not fname.lower().endswith(".pdf") or fname.startswith("."):
+            continue
+        logical_base = re.sub(r"(?:_v\d+\.\d+\.\d+)+$", "", fname[:-4])
+        pdf_groups.setdefault(logical_base, []).append(fname)
+
+    for logical_base, names in pdf_groups.items():
+        # Priorità alla versione Typst
+        typ_candidates = [
+            os.path.join(phase_root, f"{logical_base}.typ"),
+            os.path.join(phase_root, logical_base, f"{logical_base}.typ"),
+        ]
+        typ_path = next((p for p in typ_candidates if os.path.isfile(p)), None)
+        if typ_path:
+            version = extract_metadata_from_typ(typ_path)["version"]
+        else:
+            # Versione da nome file o copertina
+            versioned = [n for n in names if re.search(r"_v\d+\.\d+\.\d+\.pdf$", n)]
+            if versioned:
+                latest = max(versioned, key=lambda n: tuple(map(int, re.search(r"_v(\d+)\.(\d+)\.(\d+)\.pdf$", n).groups())))
+                version = "v" + re.search(r"_v(\d+\.\d+\.\d+)\.pdf$", latest).group(1)
+            else:
+                pdf_meta = extract_metadata_from_pdf(os.path.join(phase_site_dir, names[0]))
+                explicit_version = re.search(r"Versione\s*:?\s*v?(\d+\.\d+\.\d+)", pdf_meta["text"], re.IGNORECASE)
+                if not explicit_version:
+                    raise ValueError(f"Versione non trovata per {folder}/{names[0]}")
+                version = "v" + explicit_version.group(1)
+
+        if not re.fullmatch(r"v\d+\.\d+\.\d+", version):
+            raise ValueError(f"Versione non valida per {folder}/{logical_base}: {version}")
+
+        target_name = f"{logical_base}_{version}.pdf"
+        target_path = os.path.join(phase_site_dir, target_name)
+        unversioned_name = f"{logical_base}.pdf"
+
+        # Selezione del PDF corrente
+        if unversioned_name in names:
+            current_name = unversioned_name
+        elif target_name in names:
+            current_name = target_name
+        elif typ_path:
+            raise ValueError(f"PDF di {logical_base} non allineato alla versione {version}")
+        else:
+            current_name = max(names, key=lambda n: tuple(map(int, re.search(r"_v(\d+)\.(\d+)\.(\d+)\.pdf$", n).groups())))
+
+        current_path = os.path.join(phase_site_dir, current_name)
+        if current_path != target_path:
+            os.replace(current_path, target_path)
+        # Rimozione duplicati nello staging
+        for old_name in names:
+            old_path = os.path.join(phase_site_dir, old_name)
+            if old_path != target_path and os.path.exists(old_path):
+                os.remove(old_path)
+        print(f"    [PDF] {folder}/{target_name}")
+
+    # Deduplicazione PDF e sorgenti Typst
+    doc_search_dirs = [phase_site_dir, phase_root]
     raw_doc_paths = list_documents_in_dirs(doc_search_dirs)
-    doc_paths = [
-        p for p in raw_doc_paths
-        if "Verbali" not in os.path.normpath(p).split(os.sep) and not os.path.basename(p).startswith(".")
-    ]
-    doc_metas = [extract_metadata(p) for p in doc_paths]
+    doc_by_name = {}
+    for path in raw_doc_paths:
+        if "Verbali" in os.path.normpath(path).split(os.sep):
+            continue
+        stem = os.path.splitext(os.path.basename(path))[0]
+        logical_base = re.sub(r"(?:_v\d+\.\d+\.\d+)+$", "", stem)
+        if logical_base not in doc_by_name:
+            doc_by_name[logical_base] = path
+
+    doc_metas = [extract_metadata(path) for path in doc_by_name.values()]
     doc_metas.sort(key=lambda x: (x["date"], x["version"]), reverse=True)
 
     docs_cards = []
@@ -523,7 +581,7 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
         fname = meta_d["filename"]
         if fname.endswith(".typ"):
             fname = fname[:-4] + ".pdf"
-        title = meta_d["title"] if meta_d["title"] != "Documento" else fname[:-4].replace("_", " ")
+        title = meta_d.get("title") or re.sub(r"_v\d+\.\d+\.\d+$", "", fname[:-4]).replace("_", " ")
         card = (
             f'            <a href="{folder}/{fname}" target="_blank" rel="noopener noreferrer" class="doc-compact-card" aria-label="Apri {title} PDF">\n'
             f'              <div class="doc-compact-body">\n'
@@ -582,15 +640,28 @@ def build_generic_phase_section(phase_id: str, site_dir: str, root_dir: str, is_
             f'      </section>'
         )
     else:
-        return (
-            f'        <div class="archive-phase-card" id="archive-{phase_id}">\n'
-            f'          <div class="archive-phase-header">\n'
-            f'            <h3 class="archive-phase-title">{meta["title"]}</h3>\n'
-            f'            <span class="archive-phase-badge">{meta["tag"]}</span>\n'
-            f'          </div>\n'
-            f'{inner_html}\n'
-            f'        </div>'
-        )
+        return build_archived_phase_card(phase_id, meta["title"], inner_html)
+
+
+def build_archived_phase_card(phase_id: str, title: str, inner_html: str) -> str:
+    """Costruisce la card a tendina (<details>) per una fase archiviata."""
+    chevron_svg = (
+        '<svg class="archive-chevron" viewBox="0 0 24 24" width="20" height="20" '
+        'fill="none" stroke="currentColor" stroke-width="2" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M6 9l6 6 6-6"/></svg>'
+    )
+    return (
+        f'        <details class="archive-phase-card" id="archive-{phase_id}">\n'
+        f'          <summary class="archive-phase-header">\n'
+        f'            <h3 class="archive-phase-title">{title}</h3>\n'
+        f'            {chevron_svg}\n'
+        f'          </summary>\n'
+        f'          <div class="archive-phase-body">\n'
+        f'{inner_html}\n'
+        f'          </div>\n'
+        f'        </details>'
+    )
 
 
 def build_phase_section(phase_id: str, site_dir: str, root_dir: str, is_archived: bool = False) -> str:

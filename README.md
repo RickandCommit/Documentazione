@@ -7,7 +7,6 @@
 [![Stato Documentazione](https://img.shields.io/badge/Documentazione-Attiva-0969da?style=for-the-badge&logo=github)](https://rickandcommit.github.io/Documentazione/)
 [![Capitolato C2](https://img.shields.io/badge/Capitolato-C2%20NEXUM%20Concierge-10b981?style=for-the-badge)](https://www.eggon.coach/)
 [![Typst](https://img.shields.io/badge/Tipografia-Typst-239dad?style=for-the-badge&logo=typst)](https://typst.app/)
-[![Licenza](https://img.shields.io/badge/Licenza-MIT-gray?style=for-the-badge)](LICENSE)
 
 [🌐 **Sito Web Documentazione (GitHub Pages)**](https://rickandcommit.github.io/Documentazione/) · [📋 **Project Board (Kanban)**](https://github.com/orgs/RickandCommit/projects) · [📧 **Contatto Email**](mailto:rickandcommit@gmail.com)
 
@@ -20,7 +19,7 @@
 Il presente repository raccoglie l'intera documentazione tecnica, gestionale e formale prodotta dal gruppo **RickandCommit** per il progetto didattico del corso di **Ingegneria del Software** (Laurea Triennale in Informatica, Università di Padova, a.a. 2026/2027).
 
 A seguito della fase di valutazione comparativa e candidatura, al gruppo è stato ufficialmente aggiudicato l'appalto per il capitolato:
-* **Capitolato:** **C2 — NEXUM Concierge** (Piattaforma avanzata di Customer Relationship Management e concierge virtuale per strutture ricettive)
+* **Capitolato:** **C2 — NEXUM Concierge** (Assistente conversazionale AI per dipendenti su ferie, permessi e policy aziendali)
 * **Azienda Proponente:** **Eggon S.r.l.**
 * **Committenti:** Prof. Tullio Vardanega, Prof. Riccardo Cardin
 
@@ -103,7 +102,7 @@ Per conformità alle direttive di progetto, ogni modifica documentale segue un r
 
 1. **Redazione:** il Redattore incaricato sviluppa i contenuti su un branch dedicato (`doc/<nome>`, `verbale/interno-<data>`, `template/<nome>`).
 2. **Verifica Indipendente:** un componente terzo controlla ortografia, chiarezza, aderenza alle convenzioni e conformità tecnica (*Autore $\neq$ Verificatore*).
-3. **Approvazione:** il **Responsabile di Progetto** valida autocraticamente il documento verificato, certifcandone l'esito formale.
+3. **Approvazione:** il **Responsabile di Progetto** valida autocraticamente il documento verificato, certificandone l'esito formale.
 4. **Rilascio Ufficiale:** la Pull Request viene unita in `main` e la GitHub Action compila automaticamente i PDF aggiornati pubblicandoli su GitHub Pages.
 
 ---
@@ -114,13 +113,13 @@ Per conformità alle direttive di progetto, ogni modifica documentale segue un r
 * **`Y` (Minor):** Aggiunta di nuove sezioni, completamento capitoli o modifiche strutturali.
 * **`Z` (Patch):** Correzione di refusi, allineamenti formali o migliorie stilistiche.
 
-Ogni documento include un **Registro delle Modifiche** cronologico inverso (LIFO) posto prima dell'indice dei contenuti.
 
 ---
 
 ## 📬 Contatti e Riferimenti
 
 * **Repository:** [https://github.com/RickandCommit/Documentazione](https://github.com/RickandCommit/Documentazione)
-* **Sito Web Pubblico:** [https://rickandcommit.github.io/Documentazione/](https://rickandCommit.github.io/Documentazione/)
+* **Repository PoC:** [https://github.com/RickandCommit/PoC---Concierge](https://github.com/RickandCommit/PoC---Concierge)
+* **Sito Web Pubblico:** [https://rickandcommit.github.io/Documentazione/](https://rickandcommit.github.io/Documentazione/)
 * **Email Ufficiale:** [rickandcommit@gmail.com](mailto:rickandcommit@gmail.com)
 * **Organizzazione GitHub:** [RickandCommit](https://github.com/RickandCommit)
