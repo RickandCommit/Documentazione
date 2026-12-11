@@ -186,6 +186,14 @@ setup
 Setup
 baseline
 bisettimanali
+Knowledge
+Base
+Notion
+warning
+idempotenza
+naming
+paginato
+header
 main
 controller
 deploy
