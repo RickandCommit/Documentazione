@@ -1,49 +1,5 @@
-/* ==========================================================================
-   RickandCommit · Sito Documentazione SWE
-   Design Ispirato al Diario di Bordo (DDB) - Versione Pulita e Calibrata
-   Palette: Deep Black (#000000), Portal Green (#00ff88), Cosmic Purple (#7c3aed)
-   ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
-:root {
-  /* Sfondi DDB */
-  --bg-pitch-black: #000000;
-  --bg-page: #030407;
-  --bg-card: #0a0d13;
-  --bg-card-hover: #0f141d;
-  --bg-navbar-top: rgba(0, 0, 0, 0.45);
-  --bg-navbar-scrolled: rgba(3, 4, 7, 0.92);
-  
-  /* Bordi e Hairline */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-card: rgba(255, 255, 255, 0.09);
-  --border-hover: rgba(0, 255, 136, 0.35);
-  
-  /* Palette Tematica Sci-Fi (Verde Neon puro -> Viola Cosmico profondo, zero toni rossi) */
-  --portal-green: #00ff88;
-  --portal-green-hover: #38ef7d;
-  --portal-glow: 0 0 14px rgba(0, 255, 136, 0.4);
-  
-  --rick-purple: #7c3aed;
-  --rick-purple-neon: #c084fc;
-  
-  /* Tipografia */
-  --text-white: #ffffff;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  
-  /* Font */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-
-  /* Dimensioni & Transizioni */
-  --nav-height: 88px;
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
+@import url("./variables.css");
 /* ==========================================================================
    Reset & Base Setup
    ========================================================================== */

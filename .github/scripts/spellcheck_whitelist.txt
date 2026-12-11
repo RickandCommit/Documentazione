@@ -194,3 +194,6 @@ idempotenza
 naming
 paginato
 header
+main
+controller
+deploy
