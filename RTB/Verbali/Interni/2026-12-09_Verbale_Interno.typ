@@ -61,7 +61,7 @@ Sara Stefani ha aggiornato l'Analisi dei Requisiti (in attesa di riscontro da Eg
 
 Jatin Bajaj, nel ruolo di Verificatore, ha riportato gli esiti della revisione delle pull request sui verbali di Nicola Bonetto:
 - il controllo ortografico ha segnalato la sigla `AdR`; il gruppo ha deciso di scrivere Analisi dei Requisiti per esteso nei verbali e di aggiornare `spellcheck_whitelist.txt` con i termini tecnici validi di progetto;
-- nella descrizione delle pull request va sempre inserita la clausola `Closes #<ID>` per chiudere automaticamente le Issue sulla board Kanban;
+- nella descrizione delle pull request va sempre inserita la clausola `Closes #<ID>` per chiudere automaticamente le Issue sulla bacheca Kanban;
 - nei verbali interni `2026-11-04`, `2026-11-11` e `2026-11-18`, dopo la rimozione del registro delle modifiche, mancava il campo `approvatore` (relativo al Responsabile che approva il rilascio); verificato che `.github/template/template.typ` già supporta tale parametro, Nicola Bonetto lo aggiungerà ai tre verbali e applicherà la correzione segnalata sul verbale interno del `2026-11-25`.
 
 Per i verbali esterni con Eggon S.r.l., Nicola Bonetto si è incaricato di redigere quello dell'incontro del `2026-12-01` con il nuovo template; il verbale del `2026-11-24` verrà poi inviato alla firma aziendale una volta consolidato il formato.
