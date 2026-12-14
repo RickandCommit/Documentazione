@@ -2,8 +2,8 @@
 #show: documento.with(
   titolo: "Analisi dei Requisiti",
   sottotitolo: "Specifica dei requisiti software per il capitolato C2 (NEXUM Concierge)",
-  versione: "v0.14.0",
-  data: "2026-12-13",
+  versione: "v0.15.0",
+  data: "2026-12-14",
   stato: "In lavorazione",
   uso: "Esterno",
   destinatari: [Prof. Tullio Vardanega \ Prof. Riccardo Cardin \ Eggon S.r.l.],
@@ -15,8 +15,9 @@
 
 #pagebreak()
 #registro-modifiche(
-  table.cell(align: center)[0.14.0], table.cell(align: center)[2026-12-13], [Allineamento alle specifiche API NEXUM v0.8 (API-v0.8) e correzione della data di VE-4], [Sara Stefani], [Jatin Bajaj],
-  table.cell(align: center)[0.13.0], table.cell(align: center)[2026-12-10], [Allineamento al Verbale Esterno 2026-12-06 (VE-4): preavviso di 7 giorni solari anche per ferie di durata pari a 2 giorni e per i permessi a ore; consultazione informativa obbligatoria su ferie, permessi e malattia ed estesa all'intero regolamento come requisito desiderabile], [Sara Stefani], [Jatin Bajaj],
+  table.cell(align: center)[0.15.0], table.cell(align: center)[2026-12-14], [Adeguamento all'uso di `<<extend>>` secondo UML 2.5.1, aggiunta degli scenari di errore e correzione delle fonti VE-4 e CE-1], [Sara Stefani], [Jatin Bajaj],
+  table.cell(align: center)[0.14.0], table.cell(align: center)[2026-12-13], [Allineamento alle specifiche API NEXUM v0.8 (API-v0.8) e correzione della fonte delle risposte di Eggon], [Sara Stefani], [Jatin Bajaj],
+  table.cell(align: center)[0.13.0], table.cell(align: center)[2026-12-10], [Allineamento alle risposte di Eggon del 2026-12-04 (CE-1): preavviso di 7 giorni solari anche per ferie di durata pari a 2 giorni e per i permessi a ore; consultazione informativa obbligatoria su ferie, permessi e malattia ed estesa all'intero regolamento come requisito desiderabile], [Sara Stefani], [Jatin Bajaj],
   table.cell(align: center)[0.12.0], table.cell(align: center)[2026-12-04], [Adeguamento al nuovo template e alle linee guida RTB; allineamento alle specifiche API NEXUM v0.6 (API-v0.6) e al Regolamento aziendale EGGON (REG-EGG)], [Sara Stefani], [Jatin Bajaj],
   table.cell(align: center)[0.11.0], table.cell(align: center)[2026-12-01], [Allineamento alle specifiche API NEXUM v0.4 (API-v0.4) e al Verbale Esterno 2026-11-24 (VE-3)], [Jatin Bajaj], [Dorde Blagojevic],
   table.cell(align: center)[0.10.0], table.cell(align: center)[2026-11-23], [Corretta formattazione tabelle, larghezze colonne e visualizzazione relazioni include/extend], [Jatin Bajaj], [Dorde Blagojevic],
@@ -65,13 +66,17 @@ Al fine di prevenire qualsiasi ambiguità, i termini tecnici, gli acronimi e i c
 - *Verbale Esterno#super[G] 2026-11-10:* verbale del primo incontro tecnico di allineamento tra il gruppo *RickandCommit* e i referenti di *Eggon S.r.l.* (`VE-1`).
 - *Verbale Esterno 2026-11-17:* verbale del secondo incontro tecnico di allineamento tra il gruppo *RickandCommit* e i referenti di *Eggon S.r.l.* (`VE-2`).
 - *Verbale Esterno 2026-11-24:* verbale del terzo incontro tecnico di allineamento tra il gruppo *RickandCommit* e i referenti di *Eggon S.r.l.* (`VE-3`, approvato il 2026-11-25 e firmato il 2026-11-26).
-- *Verbale Esterno 2026-12-06:* verbale che riporta le risposte di *Eggon S.r.l.* alle domande del gruppo su preavviso per ferie e permessi, perimetro informativo del Concierge, manuale NEXUM, ambiente di test e riservatezza dei documenti (`VE-4`).
+- *Verbale Esterno 2026-12-01:* verbale del quarto incontro tecnico di allineamento tra il gruppo *RickandCommit* e i referenti di *Eggon S.r.l.* (`VE-4`).
+- *Comunicazione di Eggon S.r.l. via Telegram 2026-12-04:* risposte di *Eggon S.r.l.* alle domande del gruppo su preavviso per ferie e permessi, perimetro informativo del Concierge, manuale NEXUM, ambiente di test e riservatezza dei documenti (`CE-1`).
 - *Specifiche API#super[G] NEXUM v0.8 (`/v3/integrations/`):* contratto tecnico di integrazione rilasciato da *Eggon S.r.l.* (v0.8, 2026-12-10), che sostituisce la v0.6 del 2026-12-02 (`API-v0.8`).
 - *Regolamento aziendale#super[G] EGGON (2025-10-13):* regolamento interno di Eggon S.r.l. sui doveri del personale, da cui derivano i vincoli di preavviso per le ferie (`REG-EGG`).
 
 === Riferimenti informativi
 - *Standard ISO/IEC/IEEE 29148:2018:* _Systems and software engineering — Life cycle processes — Requirements engineering_, #link("https://www.iso.org/standard/72089.html")[www.iso.org/standard/72089.html]. Ultimo accesso: 2026-12-04.
-- *UML 2.5:* specifica OMG del linguaggio di modellazione unificato, #link("https://www.omg.org/spec/UML/2.5/")[www.omg.org/spec/UML/2.5]. Ultimo accesso: 2026-12-04.
+- *UML 2.5.1:* specifica OMG del linguaggio di modellazione unificato (formal/17-12-05), #link("https://www.omg.org/spec/UML/2.5.1")[www.omg.org/spec/UML/2.5.1]. Ultimo accesso: 2026-12-14.
+- *Writing Effective Use Cases:* A. Cockburn, Addison-Wesley, 2001, ISBN 978-0-201-70225-5.
+- *UML Distilled:* M. Fowler, _UML Distilled: A Brief Guide to the Standard Object Modeling Language_, 3a edizione, Addison-Wesley, ISBN 0-321-19368-7.
+- *Object-Oriented Software Engineering:* I. Jacobson et al., _Object-Oriented Software Engineering: A Use Case Driven Approach_, Addison-Wesley, 1992.
 - *Glossario:* versione `v0.2.0` (`RTB/Glossario.typ`).
 - *Lezioni del Prof. Riccardo Cardin:* slide _Diagrammi dei casi d'uso_ del corso di Ingegneria del Software su analisi dei requisiti#super[G] e casi d'uso, #link("https://www.math.unipd.it/~rcardin/swea/2022/Diagrammi%20Use%20Case.pdf")[www.math.unipd.it/\~rcardin/swea/2022/Diagrammi Use Case.pdf]. Ultimo accesso: 2026-12-04.
 - *Verbale Interno#super[G] 2026-11-18:* verbale della riunione interna di avvio Sprint#super[G] 2 RTB#super[G].
@@ -90,7 +95,7 @@ In particolare, per il perimetro dell'MVP sono stati concordati con l'azienda i 
 - gestione di una *singola azienda* (esclusa la gestione multi-azienda);
 - *ruolo amministrativo unico* (HR/Amministrazione#super[G] e Responsabile Fonti coincidono) e visibilità predefinita dei Bucket estesa a tutti i dipendenti aziendali senza gestione obbligatoria di gruppi o permessi (`VE-3.3`);
 - gestione esclusiva di *ferie e permessi*, entrambi richiedibili sia a giornata intera sia a ore (parziali), con campo note opzionale fino a 255 caratteri (esclusa la tipologia malattia; `VE-3.4`, `API-v0.8`);
-- *consultazione informativa* dei regolamenti aziendali obbligatoria su ferie, permessi e malattia ed estesa all'intero regolamento come funzionalità desiderabile, senza ampliare le funzionalità operative (`VE-4.2`);
+- *consultazione informativa* dei regolamenti aziendali obbligatoria su ferie, permessi e malattia ed estesa all'intero regolamento come funzionalità desiderabile, senza ampliare le funzionalità operative (`CE-1.2`);
 - *divieto di modifica diretta* delle richieste già inviate e gestione dell'eventuale cancellazione direttamente sul portale NEXUM.
 
 == Confine del sistema
@@ -102,7 +107,7 @@ Il confine del sistema delimita in maniera non ambigua le responsabilità del so
 - Il database interno per la persistenza delle conversazioni e della base di conoscenza vettoriale (`pgvector`) e i tool applicativi controllati in Ruby (`ruby_llm`)
 
 == Modellazione degli attori
-Prendendo a riferimento lo standard ISO/IEC/IEEE 29148:2018 e la notazione UML 2.5, un *Attore#super[G]* rappresenta un ruolo giocato da un'entità esterna non modificabile che interagisce direttamente con il sistema per raggiungere un obiettivo o per supportare l'erogazione di un servizio:
+Prendendo a riferimento lo standard ISO/IEC/IEEE 29148:2018 e la notazione UML 2.5.1, un *Attore#super[G]* rappresenta un ruolo giocato da un'entità esterna non modificabile che interagisce direttamente con il sistema per raggiungere un obiettivo o per supportare l'erogazione di un servizio:
 - *Attore Primario:* entità che avvia l'interazione per raggiungere un proprio obiettivo di business;
 - *Attore Secondario:* sistema esterno, servizio o piattaforma di terze parti non modificabile che viene interpellato dal sistema durante l'interazione per completare l'obiettivo dell'attore primario;
 - *Caso d'Uso#super[G] (UC):* insieme di scenari (principale ed estensioni/inclusioni/generalizzazioni) che descrivono la sequenza di interazioni tra uno o più attori e il sistema per produrre un risultato misurabile e di valore per l'attore.
@@ -149,7 +154,8 @@ I requisiti software sono stati ricavati ed elaborati a partire dalle seguenti f
 - *Verbale Esterno 2026-11-10:* primo incontro di allineamento tecnico con i referenti di Eggon S.r.l. (decisioni e vincoli identificati da `VE-1.x`).
 - *Verbale Esterno 2026-11-17:* secondo incontro di allineamento tecnico con i referenti di Eggon S.r.l. (decisioni e vincoli identificati da `VE-2.x`).
 - *Verbale Esterno 2026-11-24:* terzo incontro di allineamento tecnico con i referenti di Eggon S.r.l. (decisioni e vincoli identificati da `VE-3.x`).
-- *Verbale Esterno 2026-12-06:* verbale che riporta le risposte di Eggon S.r.l. alle domande del gruppo su preavviso, perimetro informativo, manuale NEXUM, ambiente di test e riservatezza (decisioni e vincoli identificati da `VE-4.x`).
+- *Verbale Esterno 2026-12-01:* quarto incontro di allineamento tecnico con i referenti di Eggon S.r.l. (decisioni e vincoli identificati da `VE-4.x`).
+- *Comunicazione di Eggon S.r.l. via Telegram 2026-12-04:* risposte di Eggon S.r.l. alle domande del gruppo su preavviso, perimetro informativo, manuale NEXUM, ambiente di test e riservatezza (decisioni e vincoli identificati da `CE-1.x`).
 - *Specifiche API NEXUM v0.8 (`API-v0.8`):* contratto tecnico di integrazione `/v3/integrations/` rilasciato da Eggon S.r.l. (v0.8, 2026-12-10), che sostituisce la v0.6 del 2026-12-02.
 - *Regolamento aziendale EGGON (`REG-EGG`):* regolamento interno di Eggon S.r.l. del 2025-10-13, fonte dei vincoli verificabili sulle richieste di ferie (preavviso).
 - *Analisi del Dominio (AD):* requisiti impliciti riguardanti usabilità per WebApp/PWA e standard di sicurezza.
@@ -173,7 +179,9 @@ In conformità alle norme di progetto concordate:
 - *Regola di denominazione:* i casi d'uso adottano una forma nominale chiara (*Azione/Sostantivo + Oggetto*), formulati dal punto di vista dell'attore interagente.
 - *Relazioni tra casi d'uso:*
   - *`<<include>>`:* la funzionalità inclusa è eseguita sempre e necessariamente durante l'esecuzione del caso d'uso base.
-  - *`<<extend>>`:* la funzionalità estesa rappresenta un'eccezione, un errore o una variazione condizionata al verificarsi di uno specifico punto di estensione (*extension point*).
+  - *`<<extend>>`:* la funzionalità estesa rappresenta una variante del flusso del caso d'uso base, attivata al verificarsi di una condizione in uno specifico punto di estensione (*extension point*); al termine, il flusso ritorna al caso d'uso base e ne raggiunge le postcondizioni (UML 2.5.1).
+- *Scenari di errore:* i casi in cui il caso d'uso principale non può concludersi con successo (errori tecnici, rifiuti, blocchi) non sono modellati con `<<extend>>`, perché non ritornano alle postcondizioni del caso principale. Sono elencati nella voce *Scenari di errore* del caso d'uso principale e descritti in casi d'uso dedicati, indicati con tipo *Errore* nella tabella riassuntiva.
+- *Casi d'uso autonomi:* i casi d'uso che non sono né varianti né errori di un altro caso d'uso (avvio di una nuova sessione, annullamento della preparazione di una richiesta) hanno tipo *Autonomo* nella tabella riassuntiva e sono indicati come *Casi d'uso autonomi correlati* nel caso d'uso principale.
 
 == Tabella riassuntiva dei casi d'uso
 
@@ -195,33 +203,33 @@ In conformità alle norme di progetto concordate:
   ),
 
   [UC1], [Interazione chat testuale], [Base], [Dipendente], [Provider LLM], [RB-01, RB-02, RB-03, RB-04, VE-2.3],
-  [UC1.1], [Chiarimento di informazioni ambigue], [\<\<extend\>\>], [Dipendente], [Provider LLM], [RB-04],
-  [UC1.2], [Visualizzazione errore di comunicazione LLM], [\<\<extend\>\>], [Dipendente], [Provider LLM], [RB-14, VE-2.4],
-  [UC1.3], [Visualizzazione errore di connessione lato client], [\<\<extend\>\>], [Dipendente], [—], [RB-14, VE-2.4],
-  [UC1.4], [Avvio nuova sessione di chat], [\<\<extend\>\>], [Dipendente], [—], [RB-04, VE-2.3],
-  [UC2], [Richiesta informazioni su regolamenti aziendali], [Base], [Dipendente], [Provider LLM], [RB-02, RB-08, VE-2.2, VE-4.2],
-  [UC2.1], [Visualizzazione messaggio di astensione], [\<\<extend\>\>], [Dipendente], [Provider LLM], [RB-08, VE-2.2],
+  [UC1.1], [Chiarimento di informazioni ambigue], [\<\<extend\>\>], [Dipendente], [Provider LLM], [RB-04, VE-4.1],
+  [UC1.2], [Visualizzazione errore di comunicazione LLM], [Errore], [Dipendente], [Provider LLM], [RB-14, VE-2.4],
+  [UC1.3], [Visualizzazione errore di connessione lato client], [Errore], [Dipendente], [—], [RB-14, VE-2.4],
+  [UC1.4], [Avvio nuova sessione di chat], [Autonomo], [Dipendente], [—], [RB-04, VE-2.3],
+  [UC2], [Richiesta informazioni su regolamenti aziendali], [Base], [Dipendente], [Provider LLM], [RB-02, RB-08, VE-2.2, CE-1.2],
+  [UC2.1], [Visualizzazione messaggio di astensione], [Errore], [Dipendente], [Provider LLM], [RB-08, VE-2.2],
   [UC3], [Richiesta istruzioni su funzionalità NEXUM], [Base], [Dipendente], [Provider LLM], [RB-02, RB-07, RB-08],
-  [UC3.1], [Visualizzazione assenza istruzioni prodotto], [\<\<extend\>\>], [Dipendente], [Provider LLM], [RB-08],
+  [UC3.1], [Visualizzazione assenza istruzioni prodotto], [Errore], [Dipendente], [Provider LLM], [RB-08],
   [UC4], [Consultazione dati personali, ferie e permessi], [Base], [Dipendente], [Servizi NEXUM, Provider LLM], [RB-01, RB-02, RB-09, RB-10, API-v0.8],
-  [UC4.1], [Visualizzazione errore recupero dati personali], [\<\<extend\>\>], [Dipendente], [Servizi NEXUM], [RB-14, VE-2.4, API-v0.8],
-  [UC4.2], [Visualizzazione indisponibilità funzionale di saldi o riepilogo assenze], [\<\<extend\>\>], [Dipendente], [Servizi NEXUM], [API-v0.8, VE-3.1],
+  [UC4.1], [Visualizzazione errore recupero dati personali], [Errore], [Dipendente], [Servizi NEXUM], [RB-14, VE-2.4, API-v0.8],
+  [UC4.2], [Visualizzazione indisponibilità funzionale di saldi o riepilogo assenze], [Errore], [Dipendente], [Servizi NEXUM], [API-v0.8, VE-3.1],
   [UC5], [Consultazione stato richieste presentate], [Base], [Dipendente], [Servizi NEXUM, Provider LLM], [RB-01, RB-09, RB-13, VE-2.5, AD],
-  [UC5.1], [Visualizzazione errore recupero stato richieste], [\<\<extend\>\>], [Dipendente], [Servizi NEXUM], [RB-14, VE-2.4, API-v0.8],
-  [UC6], [Registrazione richiesta ferie o permessi], [Base], [Dipendente], [Servizi NEXUM, Provider LLM], [RB-01, RB-02, RB-04, RB-11, RB-12, RB-13, VE-1.4, VE-2.5, VE-3.4, VE-4.1, API-v0.8, REG-EGG, AD],
+  [UC5.1], [Visualizzazione errore recupero stato richieste], [Errore], [Dipendente], [Servizi NEXUM], [RB-14, VE-2.4, API-v0.8],
+  [UC6], [Registrazione richiesta ferie o permessi], [Base], [Dipendente], [Servizi NEXUM, Provider LLM], [RB-01, RB-02, RB-04, RB-11, RB-12, RB-13, VE-1.4, VE-2.5, VE-3.4, CE-1.1, API-v0.8, REG-EGG, AD],
   [UC6.1], [Visualizzazione riepilogo dati richiesta], [\<\<include\>\>], [Dipendente], [Provider LLM], [RB-12, VE-1.4, VE-2.4, VE-3.4, API-v0.8],
   [UC6.2], [Conferma esplicita invio richiesta], [\<\<include\>\>], [Dipendente], [Servizi NEXUM, Provider LLM], [RB-12, VE-2.4, API-v0.8],
   [UC6.3], [Modifica dati della richiesta in preparazione], [\<\<extend\>\>], [Dipendente], [Provider LLM], [RB-12],
-  [UC6.4], [Visualizzazione errore validazione o sovrapposizione], [\<\<extend\>\>], [Dipendente], [Servizi NEXUM, Provider LLM], [RB-14, VE-1.4, VE-2.4, API-v0.8],
-  [UC6.5], [Visualizzazione diniego per violazione regolamento aziendale], [\<\<extend\>\>], [Dipendente], [Servizi NEXUM, Provider LLM], [RB-08, VE-2.4, VE-2.5, VE-4.1, API-v0.8, REG-EGG],
-  [UC6.6], [Annullamento preparazione richiesta], [\<\<extend\>\>], [Dipendente], [Provider LLM], [RB-12],
+  [UC6.4], [Visualizzazione errore validazione o sovrapposizione], [Errore], [Dipendente], [Servizi NEXUM, Provider LLM], [RB-14, VE-1.4, VE-2.4, API-v0.8],
+  [UC6.5], [Visualizzazione diniego per violazione regolamento aziendale], [Errore], [Dipendente], [Servizi NEXUM, Provider LLM], [RB-08, VE-2.4, VE-2.5, CE-1.1, API-v0.8, REG-EGG],
+  [UC6.6], [Annullamento preparazione richiesta], [Autonomo], [Dipendente], [Provider LLM], [RB-12],
   [UC7], [Creazione Bucket di conoscenza], [Base], [Amministratore HR], [—], [RB-05, VE-2.2, VE-3.3],
-  [UC7.1], [Visualizzazione errore validazione dati Bucket], [\<\<extend\>\>], [Amministratore HR], [—], [RB-14],
+  [UC7.1], [Visualizzazione errore validazione dati Bucket], [Errore], [Amministratore HR], [—], [RB-14],
   [UC8], [Visualizzazione elenco Bucket], [Base], [Amministratore HR], [—], [RB-05, VE-3.3],
   [UC9], [Modifica metadati Bucket], [Base], [Amministratore HR], [—], [RB-05, VE-3.3],
   [UC10], [Ritiro Bucket di conoscenza], [Base], [Amministratore HR], [—], [RB-05, VE-2.2],
   [UC11], [Caricamento nuova fonte documentale], [Base], [Amministratore HR], [—], [RB-05, RB-06, VE-2.2],
-  [UC11.1], [Visualizzazione errore file non valido], [\<\<extend\>\>], [Amministratore HR], [—], [RB-14],
+  [UC11.1], [Visualizzazione errore file non valido], [Errore], [Amministratore HR], [—], [RB-14],
   [UC12], [Sostituzione fonte documentale esistente], [Base], [Amministratore HR], [—], [RB-05, RB-06, VE-2.2],
   [UC13], [Ritiro fonte dalla consultazione], [Base], [Amministratore HR], [—], [RB-05, VE-2.2],
   [UC14], [Monitoraggio stato elaborazione fonti], [Base], [Amministratore HR], [—], [RB-06, RB-14],
@@ -258,11 +266,13 @@ Gestisce l'invio di messaggi e la ricezione di risposte tramite interfaccia chat
   4. Il sistema elabora la richiesta e mostra la risposta testuale nella chat, aggiornando la cronologia della sessione corrente.
 - *Scenari Alternativi:*
   - Se il messaggio contiene elementi ambigui o incompleti, il sistema richiede un chiarimento (*UC1.1*).
+  - Se il dipendente sceglie di iniziare da zero, avvia una nuova sessione di chat (*UC1.4*).
+- *Scenari di errore:*
   - Se il Provider LLM non risponde o si verifica un errore tecnico persistente dopo i tentativi automatici di ripetizione, il sistema mostra un messaggio di errore non tecnico (*UC1.2*).
   - Se si verifica una caduta di rete o una disconnessione lato client, l'interfaccia segnala l'errore di connessione (*UC1.3*).
-  - Se il dipendente sceglie di iniziare da zero, avvia una nuova sessione di chat (*UC1.4*).
 - *Postcondizioni:* Il dipendente visualizza la risposta del sistema e la cronologia della sessione corrente è aggiornata e mantenuta fino all'avvio esplicito di una nuova sessione.
-- *Estensioni:* UC1.1, UC1.2, UC1.3, UC1.4.
+- *Estensioni:* UC1.1.
+- *Casi d'uso autonomi correlati:* UC1.4.
 
 === UC1.1: Chiarimento di informazioni ambigue
 #figure(image("Casi_Uso/out/UC1_1.svg", width: 75%), caption: [UC1.1 – Chiarimento di informazioni ambigue])
@@ -283,7 +293,7 @@ Gestisce l'invio di messaggi e la ricezione di risposte tramite interfaccia chat
 - *Attori:* Dipendente (Primario), Provider LLM (Secondario).
 - *Descrizione:* Il sistema informa il dipendente in modo comprensibile qualora la comunicazione con il Provider LLM fallisca in modo persistente.
 - *Precondizioni:* Il dipendente ha inviato un messaggio in `UC1` e la comunicazione verso il Provider LLM ha generato un errore tecnico o un timeout anche dopo i tentativi automatici di ripetizione.
-- *Condizione di estensione:* Indisponibilità o errore tecnico persistente del Provider LLM.
+- *Condizione di errore:* Indisponibilità o errore tecnico persistente del Provider LLM.
 - *Scenario Principale:*
   1. Il sistema rileva il fallimento persistente della comunicazione con il Provider LLM.
   2. Il sistema nasconde eventuali dettagli o codici tecnici interni e mostra nella chat un messaggio sintetico e comprensibile (es. servizio temporaneamente non disponibile, invitando a riprovare più tardi).
@@ -294,7 +304,7 @@ Gestisce l'invio di messaggi e la ricezione di risposte tramite interfaccia chat
 - *Attori:* Dipendente (Primario).
 - *Descrizione:* L'interfaccia utente avvisa il dipendente in caso di perdita di connettività o interruzione della comunicazione lato client.
 - *Precondizioni:* Il dipendente sta interagendo con la chat in `UC1` e si verifica una perdita di connessione di rete o una disconnessione verso il sistema.
-- *Condizione di estensione:* Perdita di connettività o disconnessione lato client.
+- *Condizione di errore:* Perdita di connettività o disconnessione lato client.
 - *Scenario Principale:*
   1. L'interfaccia utente rileva l'interruzione della connessione con il sistema.
   2. L'interfaccia mostra al dipendente un avviso chiaro sullo stato di disconnessione e sull'impossibilità temporanea di inviare o ricevere messaggi.
@@ -306,7 +316,7 @@ Gestisce l'invio di messaggi e la ricezione di risposte tramite interfaccia chat
 - *Descrizione:* Il dipendente chiude esplicitamente la conversazione in corso per avviare una nuova sessione di chat priva del contesto precedente.
 - *Precondizioni:* Il dipendente si trova in una sessione di chat attiva (`UC1`).
 - *Trigger:* Il dipendente desidera iniziare una nuova conversazione senza mantenere il contesto di quella precedente.
-- *Condizione di estensione:* Il dipendente seleziona la funzionalità di avvio di una nuova sessione di chat.
+- *Trigger:* Il dipendente seleziona la funzionalità di avvio di una nuova sessione di chat.
 - *Scenario Principale:*
   1. Il dipendente richiede esplicitamente l'avvio di una nuova sessione di chat tramite l'interfaccia.
   2. Il sistema chiude la sessione conversazionale corrente.
@@ -333,17 +343,16 @@ Permette al dipendente di porre quesiti in linguaggio naturale relativi a due ba
   3. Qualora siano presenti versioni successive di uno stesso regolamento, il sistema considera esclusivamente la versione più recente.
   4. Il sistema elabora la risposta in linguaggio naturale con il supporto del Provider LLM basandosi solo sulle evidenze recuperate.
   5. Il sistema mostra al dipendente la risposta in chat accompagnata dai riferimenti espliciti delle fonti utilizzate (nome del documento e sezione pertinente).
-- *Scenari Alternativi:*
+- *Scenari di errore:*
   - Se le fonti autorizzate risultano assenti, insufficienti o presentano contrasti non risolvibili tra documenti distinti, il sistema si astiene dal rispondere (*UC2.1*).
 - *Postcondizioni:* Il dipendente visualizza una risposta accurata basata sui regolamenti aziendali attivi con i relativi riferimenti documentali.
-- *Estensioni:* UC2.1.
 
 === UC2.1: Visualizzazione messaggio di astensione
 #figure(image("Casi_Uso/out/UC2_1.svg", width: 75%), caption: [UC2.1 – Visualizzazione messaggio di astensione])
 - *Attori:* Dipendente (Primario), Provider LLM (Secondario).
 - *Descrizione:* Il sistema informa esplicitamente il dipendente che non può fornire una risposta affidabile perché le fonti aziendali autorizzate sono assenti, insufficienti o in contrasto non risolvibile.
 - *Precondizioni:* Il dipendente ha inviato una domanda sui regolamenti aziendali (`UC2`), ma la ricerca sulle fonti attive autorizzate non ha prodotto informazioni sufficienti oppure ha rilevato un contrasto non risolvibile tra fonti diverse.
-- *Condizione di estensione:* Fonti autorizzate assenti, insufficienti o in contrasto non risolvibile.
+- *Condizione di errore:* Fonti autorizzate assenti, insufficienti o in contrasto non risolvibile.
 - *Scenario Principale:*
   1. Il sistema verifica l'impossibilità di formulare una risposta supportata in modo certo dalle fonti aziendali attive.
   2. Il sistema evita di generare risposte non verificate e mostra in chat un messaggio esplicito di astensione, indicando chiaramente la carenza informativa o il contrasto riscontrato.
@@ -360,17 +369,16 @@ Permette al dipendente di porre quesiti in linguaggio naturale relativi a due ba
   2. Il sistema identifica l'intento come richiesta di conoscenza del prodotto e ricerca le informazioni pertinenti esclusivamente nei manuali operativi NEXUM, mantenendoli separati dai regolamenti aziendali interni.
   3. Il sistema genera la guida operativa in linguaggio naturale con il supporto del Provider LLM.
   4. Il sistema mostra al dipendente le istruzioni richieste in chat indicando esplicitamente la fonte del manuale consultato (ed eventuale sezione pertinente).
-- *Scenari Alternativi:*
+- *Scenari di errore:*
   - Se nei manuali operativi NEXUM non sono presenti istruzioni relative alla funzionalità richiesta, il sistema lo segnala esplicitamente (*UC3.1*).
 - *Postcondizioni:* Il dipendente visualizza le istruzioni operative richieste con indicazione della fonte del manuale NEXUM.
-- *Estensioni:* UC3.1.
 
 === UC3.1: Visualizzazione assenza istruzioni prodotto
 #figure(image("Casi_Uso/out/UC3_1.svg", width: 75%), caption: [UC3.1 – Visualizzazione assenza istruzioni prodotto])
 - *Attori:* Dipendente (Primario), Provider LLM (Secondario).
 - *Descrizione:* Il sistema comunica chiaramente al dipendente che la funzionalità NEXUM richiesta non è documentata nei manuali disponibili.
 - *Precondizioni:* Il dipendente ha richiesto istruzioni operative su NEXUM (`UC3`), ma i manuali di prodotto caricati nel sistema non contengono informazioni pertinenti alla funzionalità domandata.
-- *Condizione di estensione:* Assenza di istruzioni pertinenti nei manuali operativi NEXUM.
+- *Condizione di errore:* Assenza di istruzioni pertinenti nei manuali operativi NEXUM.
 - *Scenario Principale:*
   1. Il sistema rileva che nessun manuale operativo NEXUM copre la funzionalità richiesta dal dipendente.
   2. Il sistema mostra in chat un messaggio chiaro in cui dichiara l'assenza di istruzioni disponibili per la funzionalità indicata, evitando di formulare indicazioni non verificate.
@@ -401,18 +409,17 @@ Abilita la consultazione dei dati personali del dipendente tramite i Servizi NEX
   3. Il sistema interroga i Servizi NEXUM nel contesto esclusivo del dipendente autenticato per recuperare i saldi e/o il riepilogo delle assenze del periodo richiesto (al massimo 366 giorni).
   4. I Servizi NEXUM verificano l'identità e restituiscono i dati personali certificati (tipologia, periodo, unità di misura e contatori).
   5. Il sistema presenta i dati ricevuti in linguaggio naturale, indicando periodo, tipologia e unità di misura (giorni o ore). Le assenze approvate già trascorse sono descritte come «approvate già trascorse» (mai come «fruite» o «godute»); per le assenze in corso il conteggio è «fino a ieri», escludendo la giornata corrente. Il sistema non converte mai ore in giorni (o viceversa) e non somma valori con unità diverse. In assenza di dati applicativi certi non esegue deduzioni arbitrarie e non mostra mai dati simulati di test come reali.
-- *Scenari Alternativi:*
+- *Scenari di errore:*
   - Se i Servizi NEXUM risultano indisponibili o restituiscono un errore tecnico persistente dopo i tentativi di ripetizione, il sistema notifica l'errore in modo non tecnico (*UC4.1*).
   - Se i Servizi NEXUM segnalano l'indisponibilità funzionale del servizio saldi o del riepilogo delle assenze, il sistema non effettua nuovi tentativi e informa chiaramente il dipendente (*UC4.2*).
 - *Postcondizioni:* Il dipendente visualizza i propri saldi e il riepilogo delle assenze del periodo richiesto, aggiornati e certificati dai Servizi NEXUM.
-- *Estensioni:* UC4.1, UC4.2.
 
 === UC4.1: Visualizzazione errore recupero dati personali
 #figure(image("Casi_Uso/out/UC4_1.svg", width: 75%), caption: [UC4.1 – Visualizzazione errore recupero dati personali])
 - *Attori:* Dipendente (Primario), Servizi NEXUM (Secondario).
 - *Descrizione:* Il sistema informa il dipendente in modo chiaro e non tecnico se il recupero dei dati personali dai Servizi NEXUM fallisce per un errore tecnico persistente.
 - *Precondizioni:* Il dipendente ha richiesto i propri dati personali (`UC4`). La comunicazione con i Servizi NEXUM è fallita anche dopo i tentativi automatici (al massimo 3, solo per errori transitori o limiti di frequenza).
-- *Condizione di estensione:* Errore tecnico persistente o indisponibilità temporanea dei Servizi NEXUM durante il recupero dei dati personali.
+- *Condizione di errore:* Errore tecnico persistente o indisponibilità temporanea dei Servizi NEXUM durante il recupero dei dati personali.
 - *Scenario Principale:*
   1. Il sistema rileva il fallimento persistente nel recupero dei dati personali dai Servizi NEXUM.
   2. Il sistema filtra eventuali codici o dettagli tecnici interni e mostra in chat un messaggio sintetico e comprensibile, invitando il dipendente a riprovare più tardi.
@@ -423,7 +430,7 @@ Abilita la consultazione dei dati personali del dipendente tramite i Servizi NEX
 - *Attori:* Dipendente (Primario), Servizi NEXUM (Secondario).
 - *Descrizione:* Il sistema informa il dipendente che il servizio di consultazione dei saldi o del riepilogo delle assenze non è disponibile sui Servizi NEXUM (ambiente di produzione). Evita nuovi tentativi automatici e garantisce che eventuali dati simulati di test non siano mai esposti come reali.
 - *Precondizioni:* Il dipendente ha richiesto la consultazione dei propri saldi (`UC4`). I Servizi NEXUM hanno segnalato l'indisponibilità funzionale del servizio saldi o del riepilogo delle assenze.
-- *Condizione di estensione:* I Servizi NEXUM segnalano l'indisponibilità funzionale del servizio saldi o del riepilogo delle assenze.
+- *Condizione di errore:* I Servizi NEXUM segnalano l'indisponibilità funzionale del servizio saldi o del riepilogo delle assenze.
 - *Scenario Principale:*
   1. Il sistema riceve dai Servizi NEXUM la segnalazione di indisponibilità funzionale del servizio saldi o del riepilogo delle assenze.
   2. Il sistema riconosce la condizione come non ripetibile e non esegue alcun tentativo automatico di ripetizione.
@@ -446,16 +453,16 @@ Abilita la consultazione dei dati personali del dipendente tramite i Servizi NEX
   4. Il sistema mostra in chat le richieste distinguendo esplicitamente tra i tre stati previsti: *in attesa*, *approvata* e *rifiutata*.
 - *Scenari Alternativi:*
   - Se non risultano richieste presenti per il dipendente nel periodo o filtro indicato, il sistema lo comunica esplicitamente in chat.
+- *Scenari di errore:*
   - Se i Servizi NEXUM risultano indisponibili o falliscono in modo persistente dopo i tentativi automatici di ripetizione, il sistema mostra un messaggio di errore non tecnico (*UC5.1*).
 - *Postcondizioni:* Il dipendente visualizza l'elenco e lo stato aggiornato delle proprie richieste di ferie e permessi.
-- *Estensioni:* UC5.1.
 
 === UC5.1: Visualizzazione errore recupero stato richieste
 #figure(image("Casi_Uso/out/UC5_1.svg", width: 75%), caption: [UC5.1 – Visualizzazione errore recupero stato richieste])
 - *Attori:* Dipendente (Primario), Servizi NEXUM (Secondario).
 - *Descrizione:* Il sistema informa il dipendente in modo comprensibile qualora il recupero dell'elenco delle richieste dai Servizi NEXUM fallisca in modo persistente.
 - *Precondizioni:* Il dipendente ha chiesto di consultare lo stato delle proprie richieste (`UC5`). La chiamata ai Servizi NEXUM è fallita anche dopo i tentativi automatici (al massimo 3, solo per errori transitori o limiti di frequenza).
-- *Condizione di estensione:* Errore tecnico persistente o indisponibilità dei Servizi NEXUM durante il recupero dello stato delle richieste.
+- *Condizione di errore:* Errore tecnico persistente o indisponibilità dei Servizi NEXUM durante il recupero dello stato delle richieste.
 - *Scenario Principale:*
   1. Il sistema rileva il fallimento persistente nel recupero dell'elenco richieste dai Servizi NEXUM.
   2. Il sistema nasconde eventuali dettagli tecnici interni e mostra in chat un messaggio sintetico e comprensibile, invitando il dipendente a riprovare più tardi.
@@ -494,14 +501,16 @@ Rappresenta il flusso operativo dispositivo del sistema nell'ambito dell'MVP. Co
   7. Il sistema inoltra la richiesta ai Servizi NEXUM nel contesto del dipendente autenticato, garantendo l'idempotenza dell'invio e associando l'anteprima confermata, e riceve l'esito della registrazione.
   8. Il sistema comunica in chat lo stato effettivo restituito dai Servizi NEXUM (*in attesa* oppure *approvata* in caso di approvazione automatica), la quantità calcolata (giorni o ore) ed eventuali avvisi di sovrapposizione parziale.
 - *Scenari Alternativi:*
-  - Se la richiesta viola un vincolo verificabile del regolamento aziendale, il sistema blocca l'invio e fornisce un diniego motivato (*UC6.5*).
   - Se il dipendente desidera correggere uno o più dati prima dell'invio, modifica la richiesta in preparazione (*UC6.3*) e ripete riepilogo e conferma.
   - Se il dipendente non conferma l'invio dopo il riepilogo, la preparazione viene annullata (*UC6.6*).
+- *Scenari di errore:*
+  - Se la richiesta viola un vincolo verificabile del regolamento aziendale, il sistema blocca l'invio e fornisce un diniego motivato (*UC6.5*).
   - Se i Servizi NEXUM respingono la richiesta per duplicato esatto, dati non validi o profilo presenze incompleto, oppure risultano indisponibili dopo i tentativi di ripetizione, il sistema notifica l'errore (*UC6.4*).
   - Se l'anteprima confermata non corrisponde più allo stato su NEXUM, il sistema non registra nulla, ottiene una nuova anteprima, mostra un nuovo riepilogo e richiede una nuova conferma (*UC6.4*).
 - *Postcondizioni:* La richiesta di ferie o permesso è registrata presso i Servizi NEXUM. Il dipendente riceve in chat lo stato effettivo (*in attesa* o *approvata*), la quantità calcolata ed eventuali avvisi.
 - *Inclusioni:* UC6.1, UC6.2.
-- *Estensioni:* UC6.3, UC6.4, UC6.5, UC6.6.
+- *Estensioni:* UC6.3.
+- *Casi d'uso autonomi correlati:* UC6.6.
 
 === UC6.1: Visualizzazione riepilogo dati richiesta
 #figure(image("Casi_Uso/out/UC6_1.svg", width: 70%), caption: [UC6.1 – Visualizzazione riepilogo dati richiesta])
@@ -542,7 +551,7 @@ Rappresenta il flusso operativo dispositivo del sistema nell'ambito dell'MVP. Co
 - *Attori:* Dipendente (Primario), Provider LLM (Secondario), Servizi NEXUM (Secondario).
 - *Descrizione:* Il sistema informa in modo chiaro e non tecnico il dipendente quando i Servizi NEXUM rifiutano la registrazione per duplicato esatto, dati non validi o profilo presenze incompleto, oppure in caso di indisponibilità tecnica persistente.
 - *Precondizioni:* Il dipendente ha confermato la richiesta (`UC6.2`). I Servizi NEXUM hanno restituito un rifiuto definitivo (duplicato esatto, dati non validi o profilo presenze incompleto) oppure hanno fallito anche dopo i tentativi automatici (al massimo 3) preservando la chiave di idempotenza o rispettando l'attesa per limiti di frequenza; oppure l'anteprima confermata dal dipendente non corrisponde più allo stato corrente su NEXUM.
-- *Condizione di estensione:* Rifiuto definitivo della registrazione da parte dei Servizi NEXUM oppure errore tecnico persistente durante l'invio.
+- *Condizione di errore:* Rifiuto definitivo della registrazione da parte dei Servizi NEXUM oppure errore tecnico persistente durante l'invio.
 - *Scenario Principale:*
   1. Il sistema riceve il rifiuto definitivo dai Servizi NEXUM senza ripetere la chiamata, oppure rileva il fallimento persistente dopo i tentativi selettivi di ripetizione. Se l'anteprima confermata non corrisponde più allo stato corrente, il sistema non ripete l'invio ma ottiene una nuova anteprima, mostra un nuovo riepilogo e richiede una nuova conferma (con nuova chiave di idempotenza).
   2. Il sistema impedisce la registrazione parziale o duplicata e nasconde ogni dettaglio tecnico interno. Mostra quindi in chat un messaggio chiaro che distingue la causa del mancato invio (richiesta duplicata, parametri non validi, profilo presenze incompleto da verificare con l'ufficio HR o temporanea indisponibilità).
@@ -552,8 +561,8 @@ Rappresenta il flusso operativo dispositivo del sistema nell'ambito dell'MVP. Co
 #figure(image("Casi_Uso/out/UC6_5.svg", width: 75%), caption: [UC6.5 – Visualizzazione diniego per violazione regolamento aziendale])
 - *Attori:* Dipendente (Primario), Provider LLM (Secondario), Servizi NEXUM (Secondario).
 - *Descrizione:* Il sistema blocca la preparazione della richiesta quando viola un vincolo del regolamento aziendale attivo e spiega il motivo del diniego al dipendente.
-- *Precondizioni:* Il dipendente ha avviato `UC6` e il confronto tra i parametri richiesti, il regolamento attivo e i saldi (quando disponibili su NEXUM) evidenzia una violazione (es. preavviso inferiore a 7 giorni solari per ferie di durata pari o inferiore a 2 giorni o per permessi a ore, oppure inferiore a 30 giorni solari per ferie di durata superiore a 2 giorni, secondo il Regolamento aziendale EGGON e le risposte di Eggon `VE-4.1`; oppure soglia di saldo negativo superata). Per i casi per cui non è indicato un preavviso (permessi a giornata intera) il sistema non nega l'invio e informa il dipendente che il preavviso non è definito, invitandolo a verificarlo con l'ufficio HR. Se i saldi non sono disponibili, il sistema verifica comunque tutti gli altri vincoli e informa il dipendente che il controllo sul saldo non è eseguibile.
-- *Condizione di estensione:* La richiesta viola una regola numerica o procedurale verificabile definita nel regolamento aziendale attivo.
+- *Precondizioni:* Il dipendente ha avviato `UC6` e il confronto tra i parametri richiesti, il regolamento attivo e i saldi (quando disponibili su NEXUM) evidenzia una violazione (es. preavviso inferiore a 7 giorni solari per ferie di durata pari o inferiore a 2 giorni o per permessi a ore, oppure inferiore a 30 giorni solari per ferie di durata superiore a 2 giorni, secondo il Regolamento aziendale EGGON e le risposte di Eggon `CE-1.1`; oppure soglia di saldo negativo superata). Per i casi per cui non è indicato un preavviso (permessi a giornata intera) il sistema non nega l'invio e informa il dipendente che il preavviso non è definito, invitandolo a verificarlo con l'ufficio HR. Se i saldi non sono disponibili, il sistema verifica comunque tutti gli altri vincoli e informa il dipendente che il controllo sul saldo non è eseguibile.
+- *Condizione di errore:* La richiesta viola una regola numerica o procedurale verificabile definita nel regolamento aziendale attivo.
 - *Scenario Principale:*
   1. Il sistema rileva che la richiesta non rispetta uno o più vincoli verificabili previsti dal regolamento aziendale attivo.
   2. Il sistema interrompe la procedura di invio senza inoltrare la richiesta ai Servizi NEXUM.
@@ -566,7 +575,7 @@ Rappresenta il flusso operativo dispositivo del sistema nell'ambito dell'MVP. Co
 - *Descrizione:* Il dipendente annulla la preparazione di una richiesta di ferie o permesso prima dell'invio definitivo.
 - *Precondizioni:* Il dipendente ha avviato `UC6` e si trova nella fase di preparazione o visualizzazione del riepilogo (`UC6.1`) prima della conferma definitiva.
 - *Trigger:* Il dipendente decide di non procedere più con l'invio della richiesta in preparazione.
-- *Condizione di estensione:* Il dipendente rifiuta la conferma o chiede esplicitamente di annullare la preparazione della richiesta.
+- *Trigger:* Il dipendente rifiuta la conferma o chiede esplicitamente di annullare la preparazione della richiesta.
 - *Scenario Principale:*
   1. Il dipendente comunica in chat di voler annullare la richiesta in preparazione (o nega la conferma al riepilogo).
   2. Il sistema scarta i dati della bozza in preparazione senza effettuare alcun invio ai Servizi NEXUM.
@@ -605,17 +614,16 @@ Fornisce all'Amministratore HR (ruolo amministrativo unico per l'MVP nell'ambito
   3. L'Amministratore HR compila nome e descrizione e conferma la creazione.
   4. Il sistema valida i dati inseriti e registra il nuovo Bucket in stato attivo, visibile per impostazione predefinita a tutti i dipendenti dell'azienda e inizialmente privo di fonti.
   5. Il sistema notifica all'Amministratore HR l'esito positivo dell'operazione.
-- *Scenari Alternativi:*
+- *Scenari di errore:*
   - Se i dati inseriti non superano la validazione (es. nome mancante o duplicato), il sistema segnala l'errore (*UC7.1*).
 - *Postcondizioni:* Il Bucket è registrato, attivo e visibile nell'elenco dei Bucket; non contiene ancora fonti ed è pronto ad accoglierne.
-- *Estensioni:* UC7.1.
 
 === UC7.1: Visualizzazione errore validazione dati Bucket
 #figure(image("Casi_Uso/out/UC7_1.svg", width: 70%), caption: [UC7.1 – Visualizzazione errore validazione dati Bucket])
 - *Attori:* Amministratore HR (Primario).
 - *Descrizione:* Il sistema segnala all'Amministratore HR che i dati inseriti per un Bucket non sono validi, indicando i campi da correggere senza registrare né modificare il Bucket.
 - *Precondizioni:* L'Amministratore HR ha confermato la creazione (`UC7`) o la modifica (`UC9`) di un Bucket e almeno un controllo di validazione ha esito negativo (es. nome mancante o nome già utilizzato da un altro Bucket).
-- *Condizione di estensione:* I dati inseriti durante la creazione o la modifica del Bucket non superano la validazione.
+- *Condizione di errore:* I dati inseriti durante la creazione o la modifica del Bucket non superano la validazione.
 - *Scenario Principale:*
   1. Il sistema interrompe l'operazione in corso.
   2. Il sistema mostra, per ciascun campo non valido, un messaggio comprensibile che ne spiega il motivo, mantenendo nel modulo i dati già inseriti per agevolarne la correzione.
@@ -649,10 +657,9 @@ Fornisce all'Amministratore HR (ruolo amministrativo unico per l'MVP nell'ambito
   2. Il sistema mostra il modulo precompilato con i valori correnti.
   3. L'Amministratore HR modifica uno o più campi tra nome e descrizione (e, ove abilitati, eventuali gruppi destinatari opzionali) e conferma l'aggiornamento.
   4. Il sistema valida i dati, aggiorna i metadati del Bucket e notifica l'esito positivo.
-- *Scenari Alternativi:*
+- *Scenari di errore:*
   - Se i dati modificati non superano la validazione, il sistema interrompe l'aggiornamento e segnala i campi errati (*UC7.1*).
 - *Postcondizioni:* I metadati del Bucket sono aggiornati e si applicano alle interrogazioni successive del Concierge; le fonti del Bucket restano invariate.
-- *Estensioni:* UC7.1.
 
 === UC10: Ritiro Bucket di conoscenza
 #figure(image("Casi_Uso/out/UC10.svg", width: 65%), caption: [UC10 – Ritiro Bucket di conoscenza])
@@ -683,17 +690,16 @@ Fornisce all'Amministratore HR (ruolo amministrativo unico per l'MVP nell'ambito
   2. L'Amministratore HR conferma il caricamento.
   3. Il sistema verifica la validità del file e registra la fonte nel Bucket assegnandole versione e data di caricamento.
   4. Il sistema avvia l'elaborazione asincrona del documento (includendo il riconoscimento ottico dei caratteri qualora il PDF sia una scansione), imposta lo stato della fonte su *in corso* e notifica l'avvio dell'operazione.
-- *Scenari Alternativi:*
+- *Scenari di errore:*
   - Se il file selezionato non è in un formato supportato, è vuoto o illeggibile, il sistema rifiuta il caricamento e mostra un errore (*UC11.1*).
 - *Postcondizioni:* La fonte è registrata nel Bucket in stato *in corso* e diventa consultabile dal Concierge al termine positivo dell'elaborazione asincrona (`UC14`).
-- *Estensioni:* UC11.1.
 
 === UC11.1: Visualizzazione errore file non valido
 #figure(image("Casi_Uso/out/UC11_1.svg", width: 70%), caption: [UC11.1 – Visualizzazione errore file non valido])
 - *Attori:* Amministratore HR (Primario).
 - *Descrizione:* Il sistema segnala all'Amministratore HR che il file selezionato non può essere accettato come fonte, spiegandone il motivo senza registrare o modificare alcuna fonte.
 - *Precondizioni:* L'Amministratore HR ha confermato il caricamento (`UC11`) o la sostituzione (`UC12`) di una fonte, ma il file selezionato non rispetta il formato supportato, risulta vuoto oppure danneggiato/illeggibile.
-- *Condizione di estensione:* Il file selezionato durante il caricamento o la sostituzione non supera la verifica di validità.
+- *Condizione di errore:* Il file selezionato durante il caricamento o la sostituzione non supera la verifica di validità.
 - *Scenario Principale:*
   1. Il sistema interrompe l'operazione di caricamento o sostituzione.
   2. Il sistema mostra un messaggio chiaro che indica la causa del rifiuto del file, consentendo all'Amministratore HR di selezionarne un altro.
@@ -714,10 +720,10 @@ Fornisce all'Amministratore HR (ruolo amministrativo unico per l'MVP nell'ambito
   3. Il sistema verifica la validità del file, lo registra come nuova versione della medesima fonte (con numero di versione incrementato e data di caricamento) e ne avvia l'elaborazione asincrona in stato *in corso*.
   4. Al termine positivo dell'elaborazione, il sistema rende consultabile la nuova versione e ritira tramite archiviazione logica la versione precedente.
 - *Scenari Alternativi:*
-  - Se il nuovo file non supera la validazione, il sistema interrompe la sostituzione e segnala l'errore (*UC11.1*), lasciando invariata la versione attuale.
   - Se l'elaborazione asincrona della nuova versione fallisce (`UC14.1`), la versione precedente resta consultabile fino al caricamento di un file valido.
+- *Scenari di errore:*
+  - Se il nuovo file non supera la validazione, il sistema interrompe la sostituzione e segnala l'errore (*UC11.1*), lasciando invariata la versione attuale.
 - *Postcondizioni:* Solo la versione più recente è consultabile dal Concierge; la versione precedente resta attiva fino al completamento positivo dell'elaborazione della nuova ed è poi archiviata logicamente, risultando inaccessibile sia per nuove conversazioni sia per quelle in corso.
-- *Estensioni:* UC11.1.
 
 === UC13: Ritiro fonte dalla consultazione
 #figure(image("Casi_Uso/out/UC13.svg", width: 65%), caption: [UC13 – Ritiro fonte dalla consultazione])
@@ -824,9 +830,9 @@ Per ciascun requisito è specificato il grado di cogenza per la baseline RTB:
   [RF-002], [Obbligatorio], [Il sistema deve mantenere il contesto e la cronologia della conversazione all'interno della singola sessione anche in caso di ricaricamento della pagina o cambio schermata, restando stateless tra sessioni distinte.], [UC1], [RB-04, VE-2.3],
   [RF-003], [Obbligatorio], [Il sistema deve discriminare l'intento dell'utente tra: regole aziendali, istruzioni di prodotto, dati personali e operazioni.], [UC1], [RB-02],
   [RF-004], [Obbligatorio], [Il sistema deve consentire all'utente di alternare o combinare capacità informative e dispositive all'interno della medesima sessione di chat.], [UC1], [RB-03],
-  [RF-005], [Obbligatorio], [Il sistema deve richiedere chiarimenti proattivi all'utente qualora l'input contenga informazioni ambigue o incomplete (es. date prive di anno).], [UC1.1], [RB-04],
+  [RF-005], [Obbligatorio], [Il sistema deve richiedere chiarimenti proattivi all'utente qualora l'input contenga informazioni ambigue o incomplete (es. date prive di anno).], [UC1.1], [RB-04, VE-4.1],
   [RF-006], [Obbligatorio], [Il sistema deve notificare all'utente, con un messaggio sintetico e comprensibile, eventuali errori o indisponibilità persistenti del servizio di elaborazione linguistica che gestisce le sue richieste.], [UC1.2], [RB-14, VE-2.4],
-  [RF-007], [Obbligatorio], [Il sistema deve consentire la consultazione delle policy e dei regolamenti aziendali interni caricati nel sistema, rispondendo in linguaggio naturale alle domande su ferie, permessi e malattia.], [UC2], [RB-02, RB-08, VE-4.2],
+  [RF-007], [Obbligatorio], [Il sistema deve consentire la consultazione delle policy e dei regolamenti aziendali interni caricati nel sistema, rispondendo in linguaggio naturale alle domande su ferie, permessi e malattia.], [UC2], [RB-02, RB-08, CE-1.2],
   [RF-008], [Obbligatorio], [Il sistema deve indicare esplicitamente i riferimenti delle fonti documentali utilizzate per formulare la risposta (documento e sezione).], [UC2, UC3], [RB-08],
   [RF-009], [Obbligatorio], [Il sistema deve astenersi formalmente dal formulare una risposta qualora le fonti documentali autorizzate risultino assenti, insufficienti o presentino contrasti non risolvibili tra documenti distinti.], [UC2.1], [RB-08, VE-2.2],
   [RF-010], [Obbligatorio], [Il sistema deve consentire la consultazione delle guide e dei manuali d'uso della piattaforma NEXUM.], [UC3], [RB-02, RB-07, RB-08],
@@ -865,7 +871,7 @@ Per ciascun requisito è specificato il grado di cogenza per la baseline RTB:
   [RF-043], [Obbligatorio], [Il sistema deve consentire al Dipendente di avviare esplicitamente una nuova sessione di chat, chiudendo quella corrente e ripartendo da uno stato pulito.], [UC1.4], [RB-04, VE-2.3],
   [RF-044], [Obbligatorio], [In presenza di discrepanze tra versioni successive di uno stesso regolamento aziendale, il sistema deve considerare esclusivamente la versione più recente.], [UC2], [RB-08, VE-2.2],
   [RF-045], [Obbligatorio], [Il sistema deve notificare all'utente in modo non tecnico eventuali errori o indisponibilità persistenti dei Servizi NEXUM durante il recupero dello stato delle richieste.], [UC5.1], [RB-14, VE-2.4],
-  [RF-046], [Obbligatorio], [Prima dell'inoltro, il sistema deve verificare il rispetto dei vincoli del regolamento aziendale (preavviso minimo: 7 giorni solari per ferie di durata pari o inferiore a 2 giorni e per i permessi a ore, 30 giorni solari per ferie di durata superiore a 2 giorni) e negare l'invio in caso di violazione. Il controllo precede l'anteprima ed è bloccante, perché NEXUM non lo verifica e può approvare automaticamente. Per i casi per cui non è indicato un preavviso (permessi a giornata intera) il sistema non nega l'invio e informa il dipendente che il preavviso non è definito, invitandolo a verificarlo con l'ufficio HR. La verifica sul saldo negativo avviene solo se i saldi sono disponibili su NEXUM; altrimenti il sistema avvisa il dipendente.], [UC6, UC6.5], [RB-08, VE-2.4, VE-2.5, VE-4.1, API-v0.8, REG-EGG],
+  [RF-046], [Obbligatorio], [Prima dell'inoltro, il sistema deve verificare il rispetto dei vincoli del regolamento aziendale (preavviso minimo: 7 giorni solari per ferie di durata pari o inferiore a 2 giorni e per i permessi a ore, 30 giorni solari per ferie di durata superiore a 2 giorni) e negare l'invio in caso di violazione. Il controllo precede l'anteprima ed è bloccante, perché NEXUM non lo verifica e può approvare automaticamente. Per i casi per cui non è indicato un preavviso (permessi a giornata intera) il sistema non nega l'invio e informa il dipendente che il preavviso non è definito, invitandolo a verificarlo con l'ufficio HR. La verifica sul saldo negativo avviene solo se i saldi sono disponibili su NEXUM; altrimenti il sistema avvisa il dipendente.], [UC6, UC6.5], [RB-08, VE-2.4, VE-2.5, CE-1.1, API-v0.8, REG-EGG],
   [RF-047], [Obbligatorio], [Il sistema deve consentire al Dipendente di annullare la preparazione di una richiesta prima della conferma definitiva senza effettuare alcun invio ai Servizi NEXUM.], [UC6.6], [RB-12],
   [RF-048], [Obbligatorio], [Il sistema deve riprovare in modo sicuro, per al massimo 3 tentativi, le operazioni interrotte da errori temporanei, senza duplicare richieste già accettate, e non deve ripetere gli errori permanenti di validazione, autorizzazione, indisponibilità funzionale o anteprima non corrispondente.], [UC1.2, UC4.1, UC5.1, UC6.4], [RB-14, VE-2.4, API-v0.8],
   [RF-049], [Opzionale], [Il sistema potrebbe consentire di specificare una categoria o sottotipo opzionale per le richieste di permesso (es. ROL, ex-festività) in vista di future estensioni.], [UC6], [AD],
@@ -874,7 +880,7 @@ Per ciascun requisito è specificato il grado di cogenza per la baseline RTB:
   [RF-052], [Obbligatorio], [Il sistema deve consentire all'Amministratore HR di visualizzare il dettaglio sintetico (causa comprensibile e data) relativo agli errori di elaborazione di una fonte.], [UC14.1], [RB-14],
   [RF-053], [Obbligatorio], [Se i Servizi NEXUM segnalano l'indisponibilità funzionale del servizio saldi o del riepilogo delle assenze, il sistema non deve effettuare nuovi tentativi e deve avvisare chiaramente il dipendente. Inoltre non deve mai mostrare dati simulati di ambiente di test come dati reali.], [UC4.2], [API-v0.8, VE-3.1],
   [RF-054], [Opzionale], [Il sistema potrebbe consentire all'Amministratore HR di restringere la visibilità di un Bucket a specifici gruppi o reparti destinatari, qualora tali informazioni siano disponibili.], [UC7, UC9], [RB-05, VE-3.3],
-  [RF-055], [Desiderabile], [Il sistema dovrebbe estendere la consultazione dei regolamenti aziendali all'intero regolamento (ad esempio smart working, riunioni, orario di lavoro e norme disciplinari), mantenendo le funzionalità operative limitate a ferie e permessi.], [UC2], [VE-4.2],
+  [RF-055], [Desiderabile], [Il sistema dovrebbe estendere la consultazione dei regolamenti aziendali all'intero regolamento (ad esempio smart working, riunioni, orario di lavoro e norme disciplinari), mantenendo le funzionalità operative limitate a ferie e permessi.], [UC2], [CE-1.2],
 )
 ]
 
@@ -998,8 +1004,9 @@ La presente matrice certifica che ogni bisogno, vincolo e aspettativa formulata 
   [VE-3.3], [Backoffice MVP semplificato: visibilità predefinita dei Bucket all'intera azienda senza gruppi obbligatori], [RF-028, RF-030, RF-054],
   [VE-3.4], [Richieste di ferie e permessi supportate sia a giornata intera sia a ore (parziali)], [RF-020],
   [VE-3.5], [Conferma requisiti trasversali di logging e tracciamento operazioni], [RQ-005],
-  [VE-4.1], [Preavviso di 7 giorni solari anche per ferie di durata pari a 2 giorni e per i permessi a ore], [RF-046],
-  [VE-4.2], [Consultazione informativa obbligatoria su ferie, permessi e malattia; estesa all'intero regolamento come requisito desiderabile], [RF-007, RF-055],
+  [VE-4.1], [Il chiarimento di UC1.1 riguarda solo richieste vaghe o incomplete scritte in chat, non l'identità del dipendente (la ricerca utente restituisce esito univoco)], [RF-005],
+  [CE-1.1], [Preavviso di 7 giorni solari anche per ferie di durata pari a 2 giorni e per i permessi a ore], [RF-046],
+  [CE-1.2], [Consultazione informativa obbligatoria su ferie, permessi e malattia; estesa all'intero regolamento come requisito desiderabile], [RF-007, RF-055],
   [API-v0.8], [Contratto API NEXUM v0.8 (`/v3/integrations/`): OAuth 2.0 2-step, `501` saldi/riepilogo non disponibili, anteprima senza effetti con `preview_digest`, `Idempotency-Key` UUID, `429 Retry-After`, `X-Request-Id`, forward compatibility], [RF-013, RF-014, RF-015, RF-016, RF-020, RF-021, RF-025, RF-026, RF-027, RF-046, RF-048, RF-053, RQ-005, RQ-006, RV-009],
   [REG-EGG], [Regolamento aziendale EGGON (2025-10-13): preavviso minimo per le ferie e orario di lavoro di riferimento (9:00–13:00, 14:00–18:00)], [RF-020, RF-046],
   [Capitolato C2], [Fruibilità come PWA desktop e gestione asincrona elaborazioni], [RF-039, RV-003, RV-006, RP-002],
@@ -1110,8 +1117,9 @@ La presente tabella riassume il legame diretto tra i requisiti di business formu
   [VE-3.3], [Semplificazione Backoffice MVP: Bucket visibili a tutta l'azienda di default senza gruppi obbligatori], [F], [O/Op], [Amministratore HR], [UC7, UC8, UC9],
   [VE-3.4], [Richieste di ferie e permessi supportate sia a giornata intera sia a ore (parziali)], [F], [O], [Dipendente, Servizi~NEXUM], [UC6, UC6.1],
   [VE-3.5], [Requisiti trasversali di logging e tracciamento delle interazioni con i Servizi NEXUM], [Q], [O], [Amministratore HR], [UC15],
-  [VE-4.1], [Preavviso di 7 giorni solari anche per ferie di durata pari a 2 giorni e per i permessi a ore], [F], [O], [Dipendente], [UC6, UC6.5],
-  [VE-4.2], [Consultazione informativa obbligatoria su ferie, permessi e malattia, estesa all'intero regolamento come requisito desiderabile], [F], [O/D], [Dipendente], [UC2],
+  [VE-4.1], [Il chiarimento di UC1.1 riguarda solo richieste vaghe o incomplete scritte in chat, non l'identità del dipendente], [F], [O], [Dipendente], [UC1.1],
+  [CE-1.1], [Preavviso di 7 giorni solari anche per ferie di durata pari a 2 giorni e per i permessi a ore], [F], [O], [Dipendente], [UC6, UC6.5],
+  [CE-1.2], [Consultazione informativa obbligatoria su ferie, permessi e malattia, estesa all'intero regolamento come requisito desiderabile], [F], [O/D], [Dipendente], [UC2],
   [API-v0.8], [Contratto API NEXUM v0.8: OAuth 2.0 2-step, `501` saldi/riepilogo non disponibili, anteprima senza effetti con `preview_digest`, `Idempotency-Key` UUID, `429 Retry-After`, `X-Request-Id`, forward compatibility], [F/Q/V], [O], [Dipendente, Amministratore HR, Servizi~NEXUM], [UC4, UC4.1, UC4.2, UC5.1, UC6, UC6.1, UC6.2, UC6.4, UC6.5, UC15],
   [REG-EGG], [Regolamento aziendale EGGON: preavviso minimo per le ferie (7 giorni solari fino a 2 giorni compresi, 30 giorni solari oltre i 2 giorni) e orario di lavoro di riferimento (9:00–13:00, 14:00–18:00)], [F], [O], [Dipendente], [UC6, UC6.5],
   [AD], [Funzionalità aggiuntive e usabilità: filtri avanzati richieste, download file originale e sottotipi opzionali], [F], [D/Op], [Dipendente, Amministratore HR], [UC5, UC6, UC14.2],
