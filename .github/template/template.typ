@@ -2,7 +2,7 @@
 // Repository: RickandCommit/Documentazione
 
 #let repo-doc = "Documentazione"
-#let repo-poc = "PoC---Concierge"
+#let repo-poc = "PoC"
 
 #let issue-in(repo, n) = link(
   "https://github.com/RickandCommit/" + str(repo) + "/issues/" + str(n)
