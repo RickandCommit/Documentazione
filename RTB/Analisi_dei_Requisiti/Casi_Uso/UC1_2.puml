@@ -11,11 +11,9 @@ rectangle "NEXUM Concierge" {
 
 dp -- UC1
 UC1 -- llm
+dp -- UC1_2
+UC1_2 -- llm
 
-UC1 <.. UC1_2 : <<extend>>
-note on link
-Errore tecnico di comunicazione
-con il provider AI
-end note
+note right of UC1_2 : Scenario di errore di UC1
 
 @enduml

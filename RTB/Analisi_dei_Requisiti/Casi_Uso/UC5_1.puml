@@ -11,11 +11,9 @@ rectangle "NEXUM Concierge" {
 
 dp -- UC5
 UC5 -- nexum
+dp -- UC5_1
+UC5_1 -- nexum
 
-UC5 <.. UC5_1 : <<extend>>
-note on link
-Errore di comunicazione
-con i Servizi NEXUM
-end note
+note right of UC5_1 : Scenario di errore di UC5
 
 @enduml

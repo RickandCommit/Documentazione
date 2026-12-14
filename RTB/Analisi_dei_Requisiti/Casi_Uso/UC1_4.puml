@@ -9,11 +9,6 @@ rectangle "NEXUM Concierge" {
 }
 
 dp -- UC1
-
-UC1 <.. UC1_4 : <<extend>>
-note on link
-Il dipendente richiede di avviare
-una nuova sessione di chat
-end note
+dp -- UC1_4
 
 @enduml

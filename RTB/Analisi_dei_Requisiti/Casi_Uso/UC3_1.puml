@@ -11,11 +11,9 @@ rectangle "NEXUM Concierge" {
 
 dp -- UC3
 UC3 -- llm
+dp -- UC3_1
+UC3_1 -- llm
 
-UC3 <.. UC3_1 : <<extend>>
-note on link
-Non sono presenti informazioni
-sulla funzionalità richiesta
-end note
+note right of UC3_1 : Scenario di errore di UC3
 
 @enduml

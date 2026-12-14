@@ -9,11 +9,8 @@ rectangle "NEXUM Concierge" {
 }
 
 dp -- UC1
+dp -- UC1_3
 
-UC1 <.. UC1_3 : <<extend>>
-note on link
-Perdita di connessione o
-disconnessione lato client
-end note
+note right of UC1_3 : Scenario di errore di UC1
 
 @enduml

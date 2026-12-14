@@ -16,12 +16,13 @@ rectangle "NEXUM Concierge" {
 dp -- UC4
 UC4 -- llm
 UC4 -- nexum
-UC4 <.. UC4_1 : <<extend>>
-UC4 <.. UC4_2 : <<extend>>
-
 dp -- UC5
 UC5 -- llm
 UC5 -- nexum
-UC5 <.. UC5_1 : <<extend>>
-
+dp -- UC4_1
+UC4_1 -- nexum
+dp -- UC4_2
+UC4_2 -- nexum
+dp -- UC5_1
+UC5_1 -- nexum
 @enduml

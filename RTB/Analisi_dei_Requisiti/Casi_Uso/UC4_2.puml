@@ -11,11 +11,9 @@ rectangle "NEXUM Concierge" {
 
 dp -- UC4
 UC4 -- nexum
+dp -- UC4_2
+UC4_2 -- nexum
 
-UC4 <.. UC4_2 : <<extend>>
-note on link
-Servizi NEXUM segnalano
-saldi o riepilogo assenze non disponibili
-end note
+note right of UC4_2 : Scenario di errore di UC4
 
 @enduml

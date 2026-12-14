@@ -11,11 +11,7 @@ rectangle "NEXUM Concierge" {
 
 dp -- UC6
 UC6 -- llm
-
-UC6 <.. UC6_6 : <<extend>>
-note on link
-Il dipendente rifiuta la conferma
-o annulla la preparazione
-end note
+dp -- UC6_6
+UC6_6 -- llm
 
 @enduml

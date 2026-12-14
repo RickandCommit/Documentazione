@@ -11,17 +11,8 @@ rectangle "NEXUM Concierge" {
 
 hr -- UC11
 hr -- UC12
+hr -- UC11_1
 
-UC11 <.. UC11_1 : <<extend>>
-note on link
-File non supportato, vuoto
-o illeggibile al caricamento
-end note
-
-UC12 <.. UC11_1 : <<extend>>
-note on link
-File non supportato, vuoto
-o illeggibile alla sostituzione
-end note
+note right of UC11_1 : Scenario di errore di UC11 e UC12
 
 @enduml

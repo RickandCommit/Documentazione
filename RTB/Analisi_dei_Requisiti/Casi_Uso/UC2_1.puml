@@ -11,11 +11,9 @@ rectangle "NEXUM Concierge" {
 
 dp -- UC2
 UC2 -- llm
+dp -- UC2_1
+UC2_1 -- llm
 
-UC2 <.. UC2_1 : <<extend>>
-note on link
-Fonti assenti, insufficienti
-o in contrasto non risolvibile
-end note
+note right of UC2_1 : Scenario di errore di UC2
 
 @enduml

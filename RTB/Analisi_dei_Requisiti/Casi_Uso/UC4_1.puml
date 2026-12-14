@@ -11,11 +11,9 @@ rectangle "NEXUM Concierge" {
 
 dp -- UC4
 UC4 -- nexum
+dp -- UC4_1
+UC4_1 -- nexum
 
-UC4 <.. UC4_1 : <<extend>>
-note on link
-Errore tecnico di comunicazione
-con i Servizi NEXUM
-end note
+note right of UC4_1 : Scenario di errore di UC4
 
 @enduml

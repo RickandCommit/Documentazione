@@ -13,12 +13,10 @@ rectangle "NEXUM Concierge" {
 dp -- UC6
 UC6 -- llm
 UC6 -- nexum
+dp -- UC6_4
+UC6_4 -- llm
+UC6_4 -- nexum
 
-UC6 <.. UC6_4 : <<extend>>
-note on link
-Duplicato esatto, dati non validi,
-profilo presenze incompleto, anteprima non più corrispondente
-o errore tecnico persistente
-end note
+note right of UC6_4 : Scenario di errore di UC6
 
 @enduml

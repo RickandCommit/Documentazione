@@ -13,11 +13,10 @@ rectangle "NEXUM Concierge" {
 dp -- UC6
 UC6 -- llm
 UC6 -- nexum
+dp -- UC6_5
+UC6_5 -- llm
+UC6_5 -- nexum
 
-UC6 <.. UC6_5 : <<extend>>
-note on link
-La richiesta viola un vincolo
-del regolamento aziendale attivo
-end note
+note right of UC6_5 : Scenario di errore di UC6
 
 @enduml

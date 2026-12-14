@@ -14,10 +14,11 @@ rectangle "NEXUM Concierge" {
 
 dp -- UC1
 UC1 -- llm
+dp -- UC1_2
+UC1_2 -- llm
+dp -- UC1_3
+dp -- UC1_4
 
 UC1 <.. UC1_1 : <<extend>>
-UC1 <.. UC1_2 : <<extend>>
-UC1 <.. UC1_3 : <<extend>>
-UC1 <.. UC1_4 : <<extend>>
 
 @enduml

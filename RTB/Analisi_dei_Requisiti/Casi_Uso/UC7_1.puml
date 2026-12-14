@@ -11,17 +11,8 @@ rectangle "NEXUM Concierge" {
 
 hr -- UC7
 hr -- UC9
+hr -- UC7_1
 
-UC7 <.. UC7_1 : <<extend>>
-note on link
-Dati inseriti non validi
-in fase di creazione
-end note
-
-UC9 <.. UC7_1 : <<extend>>
-note on link
-Dati modificati non validi
-in fase di aggiornamento
-end note
+note right of UC7_1 : Scenario di errore di UC7 e UC9
 
 @enduml

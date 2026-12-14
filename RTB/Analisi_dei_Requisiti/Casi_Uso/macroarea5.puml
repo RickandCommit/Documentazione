@@ -28,11 +28,9 @@ hr -- UC12
 hr -- UC13
 hr -- UC14
 hr -- UC15
+hr -- UC7_1
+hr -- UC11_1
 
-UC7 <.. UC7_1 : <<extend>>
-UC9 <.. UC7_1 : <<extend>>
-UC11 <.. UC11_1 : <<extend>>
-UC12 <.. UC11_1 : <<extend>>
 UC14 <.. UC14_1 : <<extend>>
 UC14 <.. UC14_2 : <<extend>>
 
