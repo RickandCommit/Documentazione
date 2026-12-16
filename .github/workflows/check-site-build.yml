@@ -103,10 +103,20 @@ jobs:
           # Generazione dinamica: estrazione versioni, anteprime e compilazione card LIFO
           python .github/scripts/generate_site.py --site-dir _site --root-dir .
 
-      - name: Verifica integrita index.html generato
+      - name: Verifica integrita pagine e asset generati
         run: |
-          if [ ! -f "_site/index.html" ]; then
-            echo "ERRORE: _site/index.html non generato!"
-            exit 1
-          fi
-          echo "Verifica completata: sito compilato correttamente senza errori."
+          for required in \
+            "_site/index.html" \
+            "_site/style.css" \
+            "_site/variables.css" \
+            "_site/script/pageInteraction.js" \
+            "_site/glossario/glossario.html" \
+            "_site/glossario/style/glossario.css" \
+            "_site/glossario/script/pageInteraction.js"
+          do
+            if [ ! -f "$required" ]; then
+              echo "ERRORE: file generato o asset mancante: $required"
+              exit 1
+            fi
+          done
+          echo "Verifica completata: sito e glossario compilati correttamente senza errori."

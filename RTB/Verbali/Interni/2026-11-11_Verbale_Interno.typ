@@ -4,52 +4,30 @@
   titolo: "Verbale del Quinto Incontro",
   tipo: "Verbale Interno",
   data: "2026-11-11",
-  versione: "v1.0.0",
-  ultima-modifica: "2026-11-18",
   ora-inizio: "15.00",
   ora-fine: "15.40",
   modalita: "Discord",
   stato: "Approvato",
   redattore: "Nicola Bonetto",
   verificatore: "Sara Stefani",
-  esito-verifica: "Positivo"
-)
-
-// ==================== REGISTRO DELLE MODIFICHE ====================
-#registro-modifiche(
-  table.cell(align: center)[1.0.0], table.cell(align: center)[2026-11-18], [Approvazione per il rilascio], [Francesco Furin], [—],
-  table.cell(align: center)[0.2.0], table.cell(align: center)[2026-11-18], [Aggiornamento scadenze e voci nel backlog], [Nicola Bonetto], [Sara Stefani],  
-  table.cell(align: center)[0.1.0], table.cell(align: center)[2026-11-18], [Stesura iniziale del verbale], [Nicola Bonetto], [Sara Stefani],
+  esito-verifica: "Positivo",
+  approvatore: "Francesco Furin",
+  partecipanti: (
+    ("Jatin Bajaj", "P"),
+    ("Dorde Blagojevic", "P"),
+    ("Nicola Bonetto", "P"),
+    ("Francesco Furin", "P"),
+    ("Luka Lacic", "P"),
+    ("Alessandro Rasia dal Polo", "P"),
+    ("Sara Stefani", "P"),
+  )
 )
 
 #pagebreak()
 #outline(title: "Indice")
 #pagebreak()
 
-// ==================== 1. PARTECIPANTI ====================
-= Partecipanti
-
-#table(
-  columns: (1fr, auto),
-  stroke: 0.5pt + rgb("#b5b5b5"),
-  inset: 6pt,
-  fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
-  [*Nome Cognome*], table.cell(align: center)[*Presenza*],
-  [Jatin Bajaj], table.cell(align: center)[P],
-  [Dorde Blagojevic], table.cell(align: center)[P],
-  [Nicola Bonetto], table.cell(align: center)[P],
-  [Francesco Furin], table.cell(align: center)[P],
-  [Luka Lacic], table.cell(align: center)[P],
-  [Alessandro Rasia dal Polo], table.cell(align: center)[P],
-  [Sara Stefani], table.cell(align: center)[P],
-)
-
-#v(0.1cm)
-#text(size: 8.5pt, style: "italic")[Legenda: P = Presente · A = Assente]
-
-#v(0.4cm)
-
-// ==================== 2. ORDINE DEL GIORNO ====================
+// ==================== 1. ORDINE DEL GIORNO ====================
 = Ordine del giorno
 
 + Debriefing del primo incontro con Eggon e verbale esterno
@@ -57,7 +35,7 @@
 + Gestione della repository e verifica del sito su GitHub Pages
 + Preparazione dell'incontro con Eggon di martedì 17 novembre
 
-// ==================== 3. SVOLGIMENTO DELLA RIUNIONE ====================
+// ==================== 2. SVOLGIMENTO DELLA RIUNIONE ====================
 = Svolgimento della riunione
 
 == Debriefing dell'incontro con Eggon
@@ -91,14 +69,14 @@ In preparazione dell'incontro del 17 novembre, ciascuno studierà il capitolato 
 - *Inoltro della richiesta di ferie:* da capire se spetti all'assistente o a un servizio già esistente dell'azienda e fino a dove debba spingersi il POC.
 
 
-// ==================== 4. CONCLUSIONI ====================
+// ==================== 3. CONCLUSIONI ====================
 = Conclusioni
 
 La riunione ha fatto il punto a metà del primo sprint della fase RTB. Le priorità sono l'invio del verbale esterno, la pubblicazione di Glossario e Norme di Progetto, l'avanzamento dell'analisi dei requisiti e la preparazione dell'incontro con Eggon del 17 novembre.
 
 #pagebreak()
 
-// ==================== 5. DECISIONI E AZIONI NEL BACKLOG ====================
+// ==================== 4. DECISIONI E AZIONI NEL BACKLOG ====================
 = Decisioni e azioni nel Backlog
 
 #text(size: 10pt)[
@@ -110,10 +88,9 @@ La riunione ha fatto il punto a metà del primo sprint della fase RTB. Le priori
   fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
   [*ID*], [*Decisione*], [*Azione*], [*Incaricato*], [*Scadenza*], table.cell(align: center)[*Issue*],
   [VI\_2026-11-11.D1], [Invio del verbale esterno del primo incontro a Eggon per la firma.], [Inviare il verbale al referente aziendale, anche via Telegram.], [Francesco Furin], [2026-11-18], [#issue(64)],
-  [VI\_2026-11-11.D2], [Preparazione per il prossimo incontro con Eggon.], [Studiare le tecnologie e preparare le domande per l'incontro.], [Intero gruppo], [2026-11-16], [—],
-  [VI\_2026-11-11.D3], [Prosecuzione dell'analisi dei requisiti, con i casi d'uso modellati in PlantUML.], [Proseguire la modellazione e documentare le scelte sugli attori.], [Alessandro Rasia dal Polo], [—], [#issue(62)],
-  [VI\_2026-11-11.D4], [Prosecuzione delle Norme di Progetto secondo la struttura prevista dallo standard ISO.], [Proseguire la stesura delle norme.], [Luka Lacic], [—], [#issue(61)],
-  [VI\_2026-11-11.D5], [Pubblicazione di Glossario e Norme di Progetto in RTB, con copia evolutiva in PB a fine fase.], [Pubblicare il Glossario nella cartella RTB.], [Jatin Bajaj], [—], [#issue(58)],
-  [VI\_2026-11-11.D6], [Verifica del sito con il caricamento del primo verbale RTB.], [Controllare l'archiviazione della Candidatura e la comparsa di RTB, correggendo lo script se necessario.], [Dorde Blagojevic], [2026-11-18], [#issue(73)],
+  [VI\_2026-11-11.D2], [Prosecuzione dell'analisi dei requisiti, con i casi d'uso modellati in PlantUML.], [Proseguire la modellazione e documentare le scelte sugli attori.], [Alessandro Rasia dal Polo], [—], [#issue(62)],
+  [VI\_2026-11-11.D3], [Prosecuzione delle Norme di Progetto secondo la struttura prevista dallo standard ISO.], [Proseguire la stesura delle norme.], [Luka Lacic], [—], [#issue(61)],
+  [VI\_2026-11-11.D4], [Pubblicazione di Glossario e Norme di Progetto in RTB, con copia evolutiva in PB a fine fase.], [Pubblicare il Glossario nella cartella RTB.], [Jatin Bajaj], [—], [#issue(58)],
+  [VI\_2026-11-11.D5], [Verifica del sito con il caricamento del primo verbale RTB.], [Controllare l'archiviazione della Candidatura e la comparsa di RTB, correggendo lo script se necessario.], [Dorde Blagojevic], [2026-11-18], [#issue(73)],
 )
 ]

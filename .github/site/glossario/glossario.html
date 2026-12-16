@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossario · RickandCommit</title>
+  <meta name="description" content="Glossario ufficiale dei termini di dominio, acronimi e concetti ingegneristici del gruppo RickandCommit – Università di Padova.">
+
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./style/glossario.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand" aria-label="Torna alla home">
+        <div class="brand-portal">
+          <div class="brand-portal-halo"></div>
+          <img src="../assets/logo.png" alt="Logo RickandCommit" class="brand-logo-img">
+        </div>
+        <span class="brand-name">RickandCommit</span>
+      </a>
+      <!-- DYNAMIC:NAVBAR_START -->
+      <nav class="nav-menu-wrapper" id="navWrapper" aria-label="Navigazione">
+        <div class="nav-simple-underline" id="navUnderline"></div>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="../index.html#rtb" class="nav-item-link" data-section="rtb">RTB</a></li>
+          <li><a href="../index.html#diapositive" class="nav-item-link" data-section="diapositive">Diapositive</a></li>
+          <li><a href="glossario.html" class="nav-item-link is-active" data-section="glossario" aria-current="page">Glossario</a></li>
+          <li><a href="../index.html#about" class="nav-item-link" data-section="about">About</a></li>
+        </ul>
+      </nav>
+      <!-- DYNAMIC:NAVBAR_END -->
+    </div>
+    <div class="nav-scroll-progress" id="scrollProgress"></div>
+  </header>
+
+  <main>
+    <div class="content-container">
+      <section class="hero-section glossary-hero">
+        <div class="hero-content">
+          <h1 class="hero-main-title">
+            Glossario di Progetto<br>
+            <span class="hero-title-accent">Terminologia Ufficiale</span>
+          </h1>
+          <p class="hero-lead-text">
+            Definizioni univoche dei termini di dominio, acronimi e concetti ingegneristici marcati con <strong>termine<sup>G</sup></strong>.
+          </p>
+        </div>
+        <div class="glossary-hero-actions">
+          <!-- DYNAMIC:GLOSSARIO_META_START -->
+          <span class="doc-format-label" id="glossaryTotalBadge">0 termini</span>
+          <!-- DYNAMIC:GLOSSARIO_META_END -->
+        </div>
+      </section>
+
+      <!-- Toolbar sticky: ricerca + A-Z -->
+      <section class="glossary-toolbar" aria-label="Filtri glossario">
+        <div class="glossary-search-row">
+          <input id="glossarySearch" type="search" class="glossary-search-input"
+                 placeholder="Cerca termine, acronimo o definizione ( / )" autocomplete="off">
+          <output id="glossaryCount" class="doc-format-label" for="glossarySearch" aria-live="polite"></output>
+        </div>
+        <!-- DYNAMIC:GLOSSARIO_ALPHA_START -->
+        <!-- Bottoni generati da glossary_tool.py -->
+        <!-- DYNAMIC:GLOSSARIO_ALPHA_END -->
+      </section>
+
+      <!-- Lista sezioni A-Z -->
+      <div id="glossaryResults">
+        <!-- DYNAMIC:GLOSSARIO_START -->
+        <!-- Sezioni A-Z e card generate da glossary_tool.py -->
+        <!-- DYNAMIC:GLOSSARIO_END -->
+      </div>
+
+      <div id="glossaryEmpty" class="glossary-empty" hidden>
+        <p>Nessun termine trovato per i filtri selezionati.</p>
+        <button type="button" class="footer-action-btn" id="resetFiltersBtn">Ripristina filtri</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contatti">
+    <div class="content-container">
+      <div class="footer-unified-card">
+        <div class="footer-brand-side">
+          <div class="footer-logo-wrap">
+            <img src="../assets/logo_completo.png" alt="Logo Ufficiale RickandCommit" class="footer-full-logo">
+          </div>
+          <div class="footer-text-group">
+            <div class="footer-brand-title">RickandCommit</div>
+            <div class="footer-course-text">Ingegneria del Software · Università di Padova · A.A. 2026/2027</div>
+          </div>
+        </div>
+
+        <div class="footer-actions-group">
+          <button type="button" class="footer-action-btn" id="copyEmailBtn" aria-label="Copia indirizzo email negli appunti">
+            <svg id="emailSvg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/>
+              <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/>
+            </svg>
+            <span id="emailBtnText">rickandcommit@gmail.com</span>
+          </button>
+
+          <a href="https://github.com/RickandCommit/Documentazione" target="_blank" rel="noopener noreferrer" class="footer-action-btn" aria-label="GitHub RickandCommit">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- DYNAMIC:LAST_UPDATE_START -->
+      <div class="footer-bottom-bar">
+        <span class="footer-updated-badge">Ultimo aggiornamento: 11/11/2026</span>
+      </div>
+      <!-- DYNAMIC:LAST_UPDATE_END -->
+    </div>
+  </footer>
+
+  <script src="../script/pageInteraction.js"></script>
+  <script src="glossario.js"></script>
+</body>
+</html>
