@@ -3,8 +3,8 @@
   titolo: "Piano di Progetto",
   sottotitolo: "Pianificazione, gestione dei rischi e avanzamento per il capitolato C2 (NEXUM Concierge)",
   versione: "v0.2.0",
-  data: "2026-12-12",
-  stato: "In lavorazione",
+  data: "2026-12-16",
+  stato: "In verifica",
   uso: "Esterno",
   destinatari: [Prof. Tullio Vardanega \ Prof. Riccardo Cardin],
 )
@@ -14,7 +14,7 @@
 
 #pagebreak()
 #registro-modifiche(
-  table.cell(align: center)[0.2.0], table.cell(align: center)[2026-12-12], [Aggiornamento dei rischi, dei periodi di avanzamento e del controllo economico; pianificazione dello Sprint 3], [Luka Lacic], [—],
+  table.cell(align: center)[0.2.0], table.cell(align: center)[2026-12-16], [Aggiornamento dei rischi, dei periodi di avanzamento, della pianificazione invernale e del controllo economico], [Luka Lacic], [Jatin Bajaj],
   table.cell(align: center)[0.1.0], table.cell(align: center)[2026-11-27], [Prima stesura: analisi dei rischi, previsioni a lungo termine, controllo economico e periodi di avanzamento fino allo Sprint 2], [Sara Stefani], [Dorde Blagojevic],
 )
 
@@ -44,15 +44,16 @@ Al fine di prevenire ogni ambiguità, i termini specifici del progetto sono racc
 == Riferimenti
 
 === Riferimenti normativi
-- *Norme di Progetto#super[G]:* documento interno del gruppo *RickandCommit*, versione `v0.1.0` (`RTB/Norme_di_Progetto.typ`).
+- *Norme di Progetto#super[G]:* documento interno del gruppo *RickandCommit*, versione `v0.7.0` in lavorazione sul branch `doc/norme-di-progetto` (`RTB/Norme_di_Progetto.typ`).
 - *Capitolato d'Appalto C2 — NEXUM Concierge:* documento di specifiche rilasciato da *Eggon S.r.l.*
 
 === Riferimenti informativi
 - *Dichiarazione degli Impegni:* documento di candidatura del gruppo, versione `v1.0.0` del 2026-10-30 (`Candidatura/Dichiarazione_degli_Impegni.typ`), che fissa il preventivo di costo e il monte ore.
-- *Analisi dei Requisiti:* versione `v0.13.0` (`RTB/Analisi_dei_Requisiti/Analisi_dei_Requisiti.typ`).
-- *Glossario:* versione `v0.2.0` (`RTB/Glossario.typ`).
-- *Verbali interni ed esterni* del gruppo (`RTB/Verbali/`).
-- *Diari di Bordo#super[G]* del gruppo.
+- *Analisi dei Requisiti:* versione `v0.15.0` in lavorazione sul branch `doc/analisi_dei_requisiti` (`RTB/Analisi_dei_Requisiti/Analisi_dei_Requisiti.typ`).
+- *Glossario:* versione `v0.2.0` in lavorazione sul branch `doc/glossario` (`RTB/Glossario.typ`).
+- *Verbali interni:* riunioni del 2026-11-04, 2026-11-11, 2026-11-18, 2026-11-25 e 2026-12-02 (`RTB/Verbali/Interni/`); riunione del 2026-12-09 (branch `verbale/interno-2026-12-09`).
+- *Verbali esterni:* incontri con Eggon del 2026-10-26 (candidatura), 2026-11-10, 2026-11-17 e 2026-11-24 (`RTB/Verbali/Esterni/` per gli incontri RTB).
+- *Diari di Bordo#super[G]:* presentazioni del 2026-11-09, 2026-11-16, 2026-11-23, 2026-11-30 e 2026-12-14 (`Diapositive/`).
 
 = Analisi e gestione dei rischi
 
@@ -62,7 +63,7 @@ Questa sezione descrive i rischi che possono emergere durante il progetto e le m
 - *Rischi di comunicazione:* legati al coordinamento tra componenti, proponente e docenti.
 - *Rischi organizzativi:* legati a un'organizzazione non adatta allo svolgimento delle attività.
 
-I rischi RT1–RT4 e RO1 riprendono quelli già mappati nella Dichiarazione degli Impegni. Per ciascun rischio la tabella indica descrizione, livello, strategia di prevenzione e strategia di mitigazione. La tabella viene aggiornata alla fine di ogni sprint, nella fase delle misure correttive.
+I rischi RT1–RT4 e RO1 riprendono quelli già mappati nella Dichiarazione degli Impegni. Per ciascun rischio la tabella indica descrizione, livello, strategia di prevenzione e strategia di mitigazione. I livelli di RT5 e RO2 riprendono le valutazioni proposte nelle linee guida RTB e sono da confermare; per RT1 si mantiene il livello della versione precedente in attesa di un riesame. La tabella viene aggiornata alla fine di ogni sprint, nella fase delle misure correttive.
 
 == Rischi tecnologici
 #text(size: 10pt)[
@@ -72,8 +73,8 @@ I rischi RT1–RT4 e RO1 riprendono quelli già mappati nella Dichiarazione degl
   inset: 5pt,
   fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
   table.header([*ID*], [*Descrizione*], [*Livello*], [*Prevenzione*], [*Mitigazione*]),
-  [RT1], [*Adozione di tecnologie poco note.* Il progetto richiede tecnologie nuove per il gruppo: Ruby on Rails, `pgvector` e Amazon Bedrock.], [Medio], [Studio delle tecnologie e realizzazione precoce di spike tecnici e del prototipo verticale (PoC#super[G]) nella Fase 1.], [Ricerca di documentazione e di esempi, confronto con Eggon e revisione delle scelte sulla base del PoC.],
-  [RT2], [*Integrazione con le API dei servizi NEXUM.* Ritardi nella disponibilità delle API o dei materiali e variazioni dei contratti possono ostacolare lo sviluppo.], [Medio], [Formalizzazione tempestiva dei contratti di interfaccia e dei payload JSON in collaborazione con i tecnici di Eggon.], [Uso di mock conformi alle specifiche durante lo sviluppo locale, aggiornamento dei contratti e ricorso a documenti di prova in attesa dei materiali autorizzati.],
+  [RT1], [*Adozione di tecnologie poco note.* Il progetto richiede tecnologie nuove per il gruppo: Ruby on Rails, `pgvector` e Amazon Bedrock.], [Medio], [Studio delle tecnologie, predisposizione di un ambiente riproducibile con Docker Compose e realizzazione del prototipo verticale (PoC#super[G]) nella fase 1.], [Ricerca di documentazione e di esempi, confronto con Eggon e revisione delle scelte sulla base del PoC.],
+  [RT2], [*Integrazione con le API dei servizi NEXUM.* Ritardi nella disponibilità delle API o dei materiali e variazioni dei contratti possono ostacolare lo sviluppo.], [Medio], [Formalizzazione dei contratti di interfaccia e dei payload JSON con Eggon; controllo della disponibilità e delle autorizzazioni di pubblicazione dei materiali.], [Uso di mock conformi alle specifiche, aggiornamento dei contratti e ricorso a documenti di prova. Il regolamento aziendale resta escluso dai repository pubblici fino all'autorizzazione di Eggon.],
   [RT3], [*Allucinazioni e accuratezza dell'assistente.* Il modello linguistico può produrre risposte non supportate dalle fonti aziendali.], [Alto], [Architettura RAG#super[G] con risposte che riportano riferimenti espliciti alle fonti.], [Astensione nei casi in cui l'informazione sia assente o ambigua e verifica delle risposte rispetto alle fonti.],
   [RT4], [*Integrità e sicurezza delle operazioni transazionali.* La registrazione di richieste di ferie e permessi può produrre invii errati o duplicati.], [Alto], [Anteprima, riepilogo e conferma esplicita prima dell'invio; verifica delle autorizzazioni, chiave di idempotenza e impronta dell'anteprima.], [Ripetizione dell'anteprima e della conferma in caso di variazioni; riutilizzo della stessa chiave di idempotenza nei tentativi della medesima operazione.],
   [RT5], [*Violazione delle regole aziendali.* NEXUM non verifica tutte le regole aziendali, tra cui il preavviso minimo, e può approvare automaticamente le richieste.], [Alto], [Controllo delle regole aziendali prima dell'invio della richiesta.], [Blocco delle richieste non conformi e chiarimento delle regole ambigue con Eggon.],
@@ -88,7 +89,7 @@ I rischi RT1–RT4 e RO1 riprendono quelli già mappati nella Dichiarazione degl
   inset: 5pt,
   fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
   table.header([*ID*], [*Descrizione*], [*Livello*], [*Prevenzione*], [*Mitigazione*]),
-  [RI1], [*Impegni personali e universitari.* Altri esami e impegni personali dei componenti possono ridurre la disponibilità di ore in alcuni sprint.], [Medio], [Pianificazione delle attività tenendo conto delle disponibilità. Rotazione dei ruoli e condivisione delle conoscenze.], [Ridistribuzione del carico attraverso il tracciamento delle attività con issue su GitHub.],
+  [RI1], [*Impegni personali e universitari.* Altri esami e impegni personali dei componenti possono ridurre la disponibilità di ore in alcuni sprint.], [Medio], [Pianificazione delle attività tenendo conto delle disponibilità, delle festività e della sessione di esami. Rotazione dei ruoli e condivisione delle conoscenze.], [Ridistribuzione del carico attraverso il tracciamento delle attività con issue su GitHub.],
 )
 ]
 
@@ -100,7 +101,7 @@ I rischi RT1–RT4 e RO1 riprendono quelli già mappati nella Dichiarazione degl
   inset: 5pt,
   fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
   table.header([*ID*], [*Descrizione*], [*Livello*], [*Prevenzione*], [*Mitigazione*]),
-  [RC1], [*Divergenza tra proponente e gruppo.* Requisiti o aspettative possono essere interpretati in modo diverso da Eggon e dal gruppo.], [Medio], [Incontri periodici con Eggon e canale Telegram dedicato. Invio anticipato dei documenti per un riscontro puntuale.], [Richiesta di chiarimenti, aggiornamento dei requisiti e formalizzazione delle decisioni nei verbali esterni.],
+  [RC1], [*Divergenza tra proponente e gruppo.* Requisiti o aspettative possono essere interpretati in modo diverso da Eggon e dal gruppo.], [Medio], [Incontri periodici con Eggon e canale Telegram dedicato. Invio anticipato dei documenti per un riscontro puntuale e confronto con i docenti sui dubbi metodologici.], [Richiesta di chiarimenti, aggiornamento dei requisiti e formalizzazione delle decisioni nei verbali esterni.],
 )
 ]
 
@@ -112,7 +113,7 @@ I rischi RT1–RT4 e RO1 riprendono quelli già mappati nella Dichiarazione degl
   inset: 5pt,
   fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
   table.header([*ID*], [*Descrizione*], [*Livello*], [*Prevenzione*], [*Mitigazione*]),
-  [RO1], [*Scostamento rispetto al monte ore preventivato.* Le ore effettive possono discostarsi da quelle preventivate, per eccesso o per difetto.], [Medio], [Tracciamento delle ore effettive rispetto a quelle preventivate, con soglia tra 80 e 95 ore per componente.], [Ripianificazione a fine sprint sulla base dei dati raccolti.],
+  [RO1], [*Scostamento rispetto al monte ore preventivato.* Le ore effettive possono discostarsi da quelle preventivate, per eccesso o per difetto.], [Medio], [Controllo settimanale delle ore produttive e dei costi rispetto al preventivo, con intervallo tra 80 e 95 ore per componente.], [Ripianificazione a fine sprint sulla base dei consuntivi e delle stime delle attività residue.],
   [RO2], [*Estensione del perimetro del prodotto.* L'aggiunta di funzionalità oltre quelle concordate può compromettere il rispetto delle scadenze e del budget.], [Medio], [Delimitazione del perimetro dell'MVP#super[G] e distinzione tra requisiti obbligatori e desiderabili.], [Rivalutazione delle priorità e confronto con Eggon prima di estendere il perimetro.],
 )
 ]
@@ -148,6 +149,8 @@ Nella Dichiarazione degli Impegni (v1.0.0, 2026-10-30) il gruppo ha preventivato
 La ripartizione segue tre criteri. Programmazione e verifica assorbono 287 ore (45,56%): la verifica supera di poco la codifica per mantenere un controllo continuo su documenti, test e prototipo. La progettazione ha 140 ore (22,22%), per garantire scelte solide sull'architettura, sull'integrazione del modello linguistico e sulla pipeline di recupero delle fonti. Responsabile, amministratore e analista hanno 203 ore (32,22%), per l'analisi dei requisiti della fase RTB#super[G], l'automazione della documentazione e il coordinamento.
 
 La data ultima di consegna della Product Baseline è il 26 marzo 2027, con completamento della revisione entro la prima metà di aprile 2027.
+
+Secondo quanto concordato nella riunione del 2026-12-09, le attività vengono ridotte durante le festività natalizie e riprendono a pieno ritmo dall'11 gennaio 2027. Durante la sessione invernale il gruppo prevede di proseguire il PoC, la verifica della documentazione e la preparazione della revisione RTB, tenendo conto delle disponibilità dei componenti.
 
 == Macro-periodi
 #table(
@@ -186,10 +189,11 @@ La tabella riporta le assegnazioni formalizzate nei verbali interni del 2026-11-
   [Progettista], [Non assegnato], [Alessandro Rasia dal Polo, Francesco Furin], [Nicola Bonetto],
   [Programmatore], [Non assegnato], [Non assegnato], [Dorde Blagojevic, Francesco Furin],
   [Verificatore], [Sara Stefani], [Dorde Blagojevic], [Jatin Bajaj],
+  [Altri incarichi], [Jatin Bajaj (Glossario), Nicola Bonetto (README e verbale)], [—], [—],
 )
 ]
 
-Nello Sprint 1 Jatin Bajaj è incaricato della prima stesura del Glossario e Nicola Bonetto dei README e del verbale, secondo il verbale interno del 2026-11-04.
+Per i due incarichi riportati nella riga «Altri incarichi», il verbale interno del 2026-11-04 non specifica il ruolo formale.
 
 = Controllo economico
 
@@ -206,7 +210,7 @@ Alla fine di ogni sprint il Responsabile calcola gli indicatori della gestione d
 
 I costi sono ottenuti moltiplicando le ore produttive per la tariffa del ruolo ricoperto. Le rilevazioni decorrono dal 2026-11-03, data di aggiudicazione. Il budget residuo (BAC meno AC) è distinto dall'ETC, che stima il costo delle attività ancora da svolgere; EAC è la somma di AC ed ETC.
 
-Le tabelle dei consuntivi riportano le ore e i costi registrati al 2026-12-12.
+Le tabelle dei consuntivi riportano le ore e i costi disponibili nel registro al 2026-12-16. I dati sono parziali fino al completamento delle registrazioni da parte di tutti i componenti.
 
 = Periodi di avanzamento
 
@@ -246,7 +250,7 @@ Le attività di pre-candidatura non rientrano nei costi rendicontati dopo l'aggi
 
 *Rischi manifestati.* RT1: non era ancora chiaro come integrare fra loro le tecnologie selezionate. Risposta: ricerca di documentazione e di esempi e confronto con Eggon.
 
-*Costi.* Le ore produttive registrate per lo sprint sono 24,50, per un costo di 602,50 €. La tabella riporta il consuntivo parziale per ruolo e componente.
+*Costi.* Le ore produttive registrate per lo sprint sono 28,50, per un costo di 662,50 €. La tabella riporta il consuntivo parziale per ruolo e componente.
 
 #text(size: 10pt)[
 #table(
@@ -259,7 +263,8 @@ Le attività di pre-candidatura non rientrano nei costi rendicontati dopo l'aggi
   [Francesco Furin], [Responsabile], [4,00], [120,00 €],
   [Luka Lacic], [Analista], [7,00], [175,00 €],
   [Alessandro Rasia dal Polo], [Analista], [7,50], [187,50 €],
-  [*Totale registrato*], [—], [*24,50*], [*602,50 €*],
+  [Sara Stefani], [Verificatore], [4,00], [60,00 €],
+  [*Totale registrato*], [—], [*28,50*], [*662,50 €*],
 )
 ]
 
@@ -277,7 +282,7 @@ Il gruppo ha deciso di correggere il versionamento prima di caricare altri docum
 *Breve termine:* nello Sprint 2 si completano i casi d'uso, si recepiscono i chiarimenti di Eggon e si avviano il Piano di Progetto, il Piano di Qualifica e la progettazione del PoC. *Lungo termine:* le fasi del calendario di massima restano invariate fino alla consegna del 2027-03-26.
 
 === Preventivo a finire
-Il costo cumulativo registrato al termine dello Sprint 1 è pari a 602,50 € per 24,50 ore produttive. Rispetto al budget iniziale di 12.845,00 €, il margine residuo sulla base delle ore registrate è pari a 12.242,50 €. La differenza rispetto al preventivo iniziale è di 605,50 ore produttive. Queste differenze non rappresentano una stima del lavoro residuo.
+Il costo cumulativo registrato al termine dello Sprint 1 è pari a 662,50 € per 28,50 ore produttive. Rispetto al budget iniziale di 12.845,00 €, il margine residuo sulla base delle ore registrate è pari a 12.182,50 €. La differenza rispetto al preventivo iniziale è di 601,50 ore produttive. Queste differenze non rappresentano una stima del lavoro residuo.
 
 == Sprint 2 (2026-11-18 – 2026-12-02)
 
@@ -294,14 +299,14 @@ Il costo cumulativo registrato al termine dello Sprint 1 è pari a 602,50 € pe
 *Attività svolte.*
 - Prosecuzione dell'Analisi dei Requisiti: al 2026-11-30 risultano modellati 33 casi d'uso e censiti 69 requisiti. La versione v0.11.0 del 2026-12-01 recepisce le specifiche API NEXUM v0.4 e i chiarimenti dell'incontro del 2026-11-24.
 - Definizione dei dati attesi dal Concierge, invio a Eggon e ricezione delle specifiche delle API con endpoint e codici di errore.
-- Incontro con Eggon del 2026-11-24, con approfondimenti su idempotenza, autenticazione OAuth e perimetro del PoC. Il verbale del 2026-12-02 indica che il relativo verbale esterno non è ancora pubblicato.
+- Incontro con Eggon del 2026-11-24, con approfondimenti su idempotenza, autenticazione OAuth e perimetro del PoC. Il relativo verbale esterno firmato è disponibile nel repository della documentazione.
 - Studio delle specifiche API e delle alternative per la Knowledge Base di Amazon Bedrock; lo studio condiviso su Notion è discusso nella riunione del 2026-11-25.
 - Predisposizione della struttura del repository e del workflow di generazione dei diagrammi PlantUML (#issue(80)); correzione della nomenclatura dei PDF e dei duplicati (#issue(95)).
 - Definizione della struttura e avvio delle bozze del Piano di Progetto e del Piano di Qualifica.
 
 *Rischi manifestati.* RT2: iniziale mancanza di documentazione e indisponibilità degli endpoint di test. Le specifiche ricevute consentono di proseguire l'analisi senza attendere l'ambiente reale, ma l'integrazione non è ancora dimostrata.
 
-*Costi.* Le ore produttive registrate per lo sprint sono 31,50, per un costo di 690,00 €. La tabella riporta il consuntivo parziale per ruolo e componente. Le 2 ore registrate il 2026-12-01 senza indicazione dello sprint sono attribuite allo Sprint 2 in base alla data.
+*Costi.* Le ore produttive registrate per lo sprint sono 34,50, per un costo di 765,00 €. La tabella riporta il consuntivo parziale per ruolo e componente.
 
 #text(size: 10pt)[
 #table(
@@ -316,7 +321,8 @@ Il costo cumulativo registrato al termine dello Sprint 1 è pari a 602,50 € pe
   [Luka Lacic], [Amministratore], [5,50], [110,00 €],
   [Alessandro Rasia dal Polo], [Progettista], [4,50], [112,50 €],
   [Sara Stefani], [Responsabile], [2,00], [60,00 €],
-  [*Totale registrato*], [—], [*31,50*], [*690,00 €*],
+  [Nicola Bonetto], [Analista], [3,00], [75,00 €],
+  [*Totale registrato*], [—], [*34,50*], [*765,00 €*],
 )
 ]
 
@@ -342,7 +348,7 @@ Per RT1 e RT2 il PoC e la definizione dei contratti dei servizi rimangono le mis
 *Lungo termine:* secondo il verbale del 2026-12-02, entro le vacanze di Natale i documenti principali devono essere in gran parte completati. A gennaio le attività si concentrano sulla verifica dei documenti, sul completamento del PoC e sulla preparazione della presentazione e della lettera RTB. Lo studio dell'integrazione con NEXUM in vista dell'MVP è rimandato a dopo l'esito della revisione RTB. La scadenza finale del 2027-03-26 rimane invariata.
 
 === Preventivo a finire
-Il costo cumulativo registrato al termine dello Sprint 2 è pari a 1.292,50 € per 56,00 ore produttive. Rispetto al preventivo iniziale il margine residuo sulla base delle ore registrate è pari a 11.552,50 € e la differenza rispetto al monte ore iniziale è di 574,00 ore produttive. Queste differenze non rappresentano una stima del lavoro residuo.
+Il costo cumulativo registrato al termine dello Sprint 2 è pari a 1.427,50 € per 63,00 ore produttive. Rispetto al preventivo iniziale il margine residuo sulla base delle ore registrate è pari a 11.417,50 € e la differenza rispetto al monte ore iniziale è di 567,00 ore produttive. Queste differenze non rappresentano una stima del lavoro residuo.
 
 == Sprint 3 (2026-12-02 – 2026-12-16)
 
@@ -356,9 +362,37 @@ Il costo cumulativo registrato al termine dello Sprint 2 è pari a 1.292,50 € 
 
 *Rischi attesi.* RT1, adozione di tecnologie poco note; RT2, integrazione con le API dei servizi NEXUM.
 
+=== Consuntivo di periodo
+*Attività svolte.* Le evidenze documentali disponibili fino al 2026-12-14 e le attività riportate nel registro ore al 2026-12-16 consentono di ricostruire il seguente avanzamento, in attesa del consuntivo definitivo dello sprint.
+- Adeguamento del template, delle automazioni e del sito, con attivazione del controllo sui verbali e pubblicazione della pagina web del Glossario; suddivisione dello script di generazione del sito in moduli.
+- Aggiornamento delle Norme di Progetto alla v0.7.0, dell'Analisi dei Requisiti alla v0.15.0 e del Glossario alla v0.2.0 sui rispettivi branch. Prosecuzione del Piano di Progetto; completamento delle Norme di Progetto, del Piano di Qualifica e revisione dei casi d'uso ancora da ultimare, come riportato nel Diario di Bordo del 2026-12-14.
+- Creazione del repository del PoC, studio delle tecnologie e definizione della struttura. Sul branch backend sono presenti la configurazione Docker Compose, i servizi Rails per la consultazione documentale e le richieste operative, gli adattatori per NEXUM e i relativi sorgenti di test. Sul branch frontend sono presenti la struttura Angular, i gateway mock e HTTP, la gestione dello stato della chat e i sorgenti di test.
+- Preparazione e aggiornamento del Diario di Bordo del 2026-12-14 (#issue(124)) e aggiornamento del Piano di Progetto alla v0.2.0 (#issue(116)), come riportato nel registro ore.
+- Ricezione delle specifiche API NEXUM v0.8 e accesso all'ambiente di test, come riportato nel Diario di Bordo del 2026-12-14; studio e prove delle API tramite Bruno. La disponibilità dei sorgenti e dell'ambiente non attesta il superamento dei test né il funzionamento dell'integrazione.
+
+*Criticità rilevate.* Il Diario di Bordo del 2026-12-14 segnala incertezze nella rappresentazione delle situazioni di errore nei casi d'uso. Le azioni previste sono l'approfondimento del materiale indicato dal Prof. Cardin e il confronto con il docente. Resta inoltre da chiarire la collocazione della documentazione dell'architettura del PoC.
+
+*Costi.* Al 2026-12-16 sono attribuite esplicitamente allo sprint 30,00 ore produttive, per un costo di 700,00 €. Altre 8,50 ore di amministrazione, per 170,00 €, sono registrate senza indicazione dello sprint e devono essere confermate prima di includerle nel consuntivo di periodo.
+
+#text(size: 10pt)[
+#table(
+  columns: (1fr, 3.1cm, 2.7cm, 3cm),
+  stroke: 0.5pt + rgb("#b5b5b5"),
+  inset: 5pt,
+  fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
+  table.header([*Membro*], [*Ruolo*], [*Ore produttive*], [*Costo*]),
+  [Alessandro Rasia dal Polo], [Amministratore], [0,50], [10,00 €],
+  [Sara Stefani], [Analista], [11,50], [287,50 €],
+  [Francesco Furin], [Programmatore], [8,00], [120,00 €],
+  [Nicola Bonetto], [Progettista], [3,50], [87,50 €],
+  [Luka Lacic], [Responsabile], [6,50], [195,00 €],
+  [*Totale registrato in S3*], [—], [*30,00*], [*700,00 €*],
+)
+]
+
 = Preventivo a finire complessivo
 
-Il budget complessivo rimane pari a 12.845,00 € per 630 ore produttive. La tabella riporta le ore e i costi registrati al 2026-12-12, compreso lo Sprint 3 ancora in corso.
+Il budget complessivo rimane pari a 12.845,00 € per 630 ore produttive. La tabella riporta le ore e i costi registrati al 2026-12-16, inclusi i dati parziali dello Sprint 3 e le ore non ancora attribuite a uno sprint.
 
 #table(
   columns: (1fr, 3.1cm, 3.1cm, 3.1cm),
@@ -366,10 +400,11 @@ Il budget complessivo rimane pari a 12.845,00 € per 630 ore produttive. La tab
   inset: 5pt,
   fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
   table.header([*Periodo*], [*Ore registrate*], [*Costo registrato*], [*Costo cumulativo*]),
-  [Sprint 1], [24,50], [602,50 €], [602,50 €],
-  [Sprint 2], [31,50], [690,00 €], [1.292,50 €],
-  [Sprint 3 (in corso)], [8,50], [210,00 €], [1.502,50 €],
-  [*Totale*], [*64,50*], [*1.502,50 €*], [*1.502,50 €*],
+  [Sprint 1], [28,50], [662,50 €], [662,50 €],
+  [Sprint 2], [34,50], [765,00 €], [1.427,50 €],
+  [Sprint 3 (parziale)], [30,00], [700,00 €], [2.127,50 €],
+  [Registrazioni senza sprint], [8,50], [170,00 €], [2.297,50 €],
+  [*Totale*], [*101,50*], [*2.297,50 €*], [*2.297,50 €*],
 )
 
-Il costo registrato rappresenta l'11,70% del budget complessivo. Il margine residuo sulla base delle ore registrate è di 11.342,50 €, mentre la differenza rispetto alle ore preventivate è di 565,50 ore. Queste differenze non costituiscono una stima del lavoro residuo.
+Il costo registrato rappresenta il 17,89% del budget complessivo. Il margine residuo sulla base delle ore registrate è di 10.547,50 €, mentre la differenza rispetto alle ore preventivate è di 528,50 ore. Queste differenze non costituiscono una stima del lavoro residuo.
