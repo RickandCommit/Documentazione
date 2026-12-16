@@ -4,7 +4,7 @@
   sottotitolo: "Pianificazione, gestione dei rischi e avanzamento per il capitolato C2 (NEXUM Concierge)",
   versione: "v0.2.0",
   data: "2026-12-16",
-  stato: "In verifica",
+  stato: "In lavorazione",
   uso: "Esterno",
   destinatari: [Prof. Tullio Vardanega \ Prof. Riccardo Cardin],
 )
@@ -159,9 +159,9 @@ Secondo quanto concordato nella riunione del 2026-12-09, le attività vengono ri
   inset: 5pt,
   fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
   table.header([*Macro-periodo*], [*Obiettivi*], [*Finestra temporale*]),
-  [Fase 1: PoC e RTB], [Analisi di dettaglio dei requisiti e dei casi d'uso con il proponente. PoC verticale per validare la consultazione documentale (RAG su `pgvector`), le chiamate ai modelli linguistici (Amazon Bedrock e `ruby_llm`) e il setup infrastrutturale.], [Novembre 2026 – Febbraio 2027],
-  [Fase 2: sviluppo dell'MVP], [Flusso conversazionale completo e operazioni su ferie e permessi: fonti documentali, connessione con i servizi NEXUM, conferma esplicita e autorizzazioni.], [Febbraio 2027 – Marzo 2027],
-  [Fase 3: validazione, collaudo e rilascio (PB#super[G])], [Test di sistema, di regressione e di sicurezza, rifinitura, manuali utente e manutentore, ambiente di collaudo e consegna della Product Baseline.], [Marzo 2027 – 2027-03-26],
+  [Fase 1: PoC e RTB], [Analisi di dettaglio dei requisiti e dei casi d'uso con il proponente. PoC verticale per validare la consultazione documentale (RAG su `pgvector`), le chiamate ai modelli linguistici (Amazon Bedrock e `ruby_llm`) e il setup infrastrutturale.], [novembre 2026 – febbraio 2027],
+  [Fase 2: sviluppo dell'MVP], [Flusso conversazionale completo e operazioni su ferie e permessi: fonti documentali, connessione con i servizi NEXUM, conferma esplicita e autorizzazioni.], [febbraio 2027 – marzo 2027],
+  [Fase 3: validazione, collaudo e rilascio (PB#super[G])], [Test di sistema, di regressione e di sicurezza, rifinitura, manuali utente e manutentore, ambiente di collaudo e consegna della Product Baseline.], [marzo 2027 – 2027-03-26],
 )
 
 == Obiettivi della fase RTB
