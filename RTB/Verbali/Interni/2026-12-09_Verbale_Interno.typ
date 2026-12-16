@@ -82,7 +82,6 @@ Nella riunione di metà Sprint 3 il gruppo ha chiarito la documentazione interna
 // ==================== 4. DECISIONI E AZIONI NEL BACKLOG ====================
 = Decisioni e azioni nel Backlog
 
-// Sostituire i segnaposto [—] con #issue(N) dopo la creazione delle eventuali Issue mancanti su GitHub.
 // Scadenza fine Sprint 3: 2026-12-16.
 
 #text(size: 10pt)[
@@ -94,11 +93,11 @@ Nella riunione di metà Sprint 3 il gruppo ha chiarito la documentazione interna
   fill: (col, row) => if row == 0 { rgb("#e5e7eb") } else { none },
   [*ID*], [*Decisione*], [*Azione*], [*Incaricato*], [*Scadenza*], table.cell(align: center)[*Issue*],
   [VI\_2026-12-09.D1], [Documentazione tecnica interna per database e pipeline del PoC.], [Redigere un file Markdown interno nella repository del PoC con lo schema PostgreSQL e l'analisi della pipeline (`ActiveStorage`, `Solid Queue`, `Docling Serve`).], [Nicola Bonetto], [2026-12-16], [#poc-issue(4)],
-  [VI\_2026-12-09.D2], [Allineamento della presentazione del repository del PoC.], [Aggiornare il file `README.md` della repository `PoC` sul modello di quello della documentazione.], [Nicola Bonetto], [2026-12-16], [—],
+  [VI\_2026-12-09.D2], [Allineamento della presentazione del repository del PoC.], [Aggiornare il file `README.md` della repository `PoC` sul modello di quello della documentazione.], [Nicola Bonetto], [2026-12-16], [#issue(133)],
   [VI\_2026-12-09.D3], [Avvio pratico del prototipo frontend del PoC.], [Realizzare la struttura iniziale e una prima bozza grafica del frontend da condividere con il gruppo.], [Dorde Blagojevic], [2026-12-16], [#poc-issue(3)],
   [VI\_2026-12-09.D4], [Pianificazione del periodo senza lezioni con ripresa operativa dall'11 gennaio 2027.], [Inserire la pianificazione per le festività e la sessione invernale nel prossimo Diario di Bordo.], [Luka Lacic], [2026-12-14], [#issue(124)],
   [VI\_2026-12-09.D5], [Inserimento dell'approvatore nei verbali interni RTB e aggiornamento lista termini validi.], [Aggiungere `approvatore` nei verbali `2026-11-04`, `2026-11-11` e `2026-11-18`, correggere il `2026-11-25` e aggiornare la lista dei termini validi.], [Nicola Bonetto], [2026-12-16], [#issue(101)],
-  [VI\_2026-12-09.D6], [Stesura del verbale esterno relativo all'incontro del 2026-12-01 con Eggon S.r.l.], [Redigere il verbale esterno del `2026-12-01` secondo il nuovo template e sottoporlo a verifica.], [Nicola Bonetto], [2026-12-16], [—],
+  [VI\_2026-12-09.D6], [Stesura del verbale esterno relativo all'incontro del 2026-12-01 con Eggon S.r.l.], [Redigere il verbale esterno del `2026-12-01` secondo il nuovo template e sottoporlo a verifica.], [Nicola Bonetto], [2026-12-16], [#issue(132)],
   [VI\_2026-12-09.D7], [Separazione del Glossario tra baseline RTB (`1.0.0`) e PB (`2.0.0`) e integrazione pagina web.], [Completare l'integrazione di `glossario.html` sul sito e predisporre la separazione fisica del Glossario tra cartelle RTB e PB.], [Alessandro Rasia dal Polo], [2026-12-16], [#issue(102)],
   [VI\_2026-12-09.D8], [Proseguimento del Piano di Qualifica dopo il completamento delle modifiche al sito.], [Proseguire la stesura del Piano di Qualifica in vista della verifica di fine Sprint 3.], [Alessandro Rasia dal Polo], [2026-12-16], [#issue(83)],
 )
