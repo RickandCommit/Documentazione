@@ -45,7 +45,9 @@ def build_glossary_html_fragments(entries: list[GlossaryEntry]) -> tuple[str, st
         first_char = key[0].upper() if key and key[0].isalpha() else "#"
         grouped.setdefault(first_char, []).append(entry)
 
-    alphabet = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ") + ["#"]
+    alphabet = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    if "#" in grouped:
+        alphabet.append("#")
     alpha_buttons = [
         '          <button type="button" class="glossary-alpha-btn is-active" data-letter="ALL">Tutti</button>'
     ]
@@ -87,8 +89,7 @@ def build_glossary_html_fragments(entries: list[GlossaryEntry]) -> tuple[str, st
                 f'          <article id="{anchor_id}" class="glossary-item" data-term="{html.escape(item.primary_term.lower())}" data-search="{search_blob}">\n'
                 f'            <div class="glossary-item-meta">\n'
                 f'              <div class="glossary-item-heading">\n'
-                f'                <h3 class="glossary-term-title"><a class="glossary-term-link" href="#{anchor_id}">{html.escape(item.primary_term)}</a></h3>\n'
-                f'                <button type="button" class="glossary-copy-link" data-anchor="#{anchor_id}" aria-label="Copia link diretto a {html.escape(item.primary_term)}" title="Copia link diretto">#</button>\n'
+                f'                <h3 class="glossary-term-title">{html.escape(item.primary_term)}</h3>\n'
                 f'              </div>{aliases_html}\n'
                 f'            </div>\n'
                 f'            <div class="glossary-item-body">\n'
@@ -102,7 +103,7 @@ def build_glossary_html_fragments(entries: list[GlossaryEntry]) -> tuple[str, st
             f'        <section id="{sec_id}" class="glossary-letter-section" data-letter="{letter}">\n'
             f'          <div class="subsection-header glossary-letter-header">\n'
             f'            <h2 class="subsection-title glossary-letter-title">{letter}</h2>\n'
-            f'            <span class="doc-format-label glossary-letter-count">{len(items_html)}</span>\n'
+            f'            <span class="glossary-letter-count">{len(items_html)}</span>\n'
             f'          </div>\n'
             f'          <div class="glossary-items-list">\n'
             + "\n".join(items_html)
