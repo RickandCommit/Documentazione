@@ -42,30 +42,22 @@
 
   <main>
     <div class="content-container">
-      <section class="hero-section glossary-hero">
-        <div class="hero-content">
-          <h1 class="hero-main-title">
-            Glossario di Progetto<br>
-            <span class="hero-title-accent">Terminologia Ufficiale</span>
-          </h1>
-          <p class="hero-lead-text">
-            Definizioni univoche dei termini di dominio, acronimi e concetti ingegneristici marcati con <strong>termine<sup>G</sup></strong>.
-          </p>
+      <section class="glossary-dict-header">
+        <div class="glossary-dict-title-row">
+          <h1 class="glossary-dict-title">Glossario</h1>
+          <p class="glossary-dict-subtitle">Definizioni dei termini e degli acronimi di progetto.</p>
         </div>
-        <div class="glossary-hero-actions">
-          <!-- DYNAMIC:GLOSSARIO_META_START -->
-          <span class="doc-format-label" id="glossaryTotalBadge">0 termini</span>
-          <!-- DYNAMIC:GLOSSARIO_META_END -->
-        </div>
-      </section>
 
-      <!-- Toolbar sticky: ricerca + A-Z -->
-      <section class="glossary-toolbar" aria-label="Filtri glossario">
-        <div class="glossary-search-row">
+        <div class="glossary-search-wrap" id="glossarySearchWrap" data-filtering="false">
+          <svg class="glossary-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
           <input id="glossarySearch" type="search" class="glossary-search-input"
-                 placeholder="Cerca termine, acronimo o definizione ( / )" autocomplete="off">
-          <output id="glossaryCount" class="doc-format-label" for="glossarySearch" aria-live="polite"></output>
+                 placeholder="Cerca termine o acronimo…" autocomplete="off">
+          <output id="glossaryCount" class="glossary-search-count" for="glossarySearch" aria-live="polite"></output>
         </div>
+
         <!-- DYNAMIC:GLOSSARIO_ALPHA_START -->
         <!-- Bottoni generati da glossary_tool.py -->
         <!-- DYNAMIC:GLOSSARIO_ALPHA_END -->
@@ -125,6 +117,6 @@
   </footer>
 
   <script src="../script/pageInteraction.js"></script>
-  <script src="glossario.js"></script>
+  <script src="script/pageInteraction.js"></script>
 </body>
 </html>

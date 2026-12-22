@@ -13,6 +13,7 @@
 
   const searchInput = document.getElementById("glossarySearch");
   const countOutput = document.getElementById("glossaryCount");
+  const searchWrap = document.getElementById("glossarySearchWrap");
   const alphaButtons = Array.from(document.querySelectorAll(".glossary-alpha-btn"));
   const sections = Array.from(document.querySelectorAll(".glossary-letter-section"));
   const items = Array.from(document.querySelectorAll(".glossary-item"));
@@ -65,24 +66,20 @@
   }
 
   function updateCount(visibleCount, query, letter) {
-    if (!countOutput) return;
-
     const total = indexedItems.length;
     const isFiltered = Boolean(query) || letter !== "ALL";
 
+    if (searchWrap) {
+      searchWrap.setAttribute("data-filtering", isFiltered ? "true" : "false");
+    }
+    if (!countOutput) return;
+
     if (!isFiltered) {
-      countOutput.textContent = `${total} ${total === 1 ? "voce" : "voci"}`;
+      countOutput.textContent = `${total} ${total === 1 ? "termine" : "termini"}`;
       return;
     }
 
-    const parts = [`${visibleCount} su ${total}`];
-    if (letter !== "ALL") {
-      parts.push(`sezione ${letter}`);
-    }
-    if (query) {
-      parts.push(`"${query}"`);
-    }
-    countOutput.textContent = parts.join(" · ");
+    countOutput.textContent = `${visibleCount} di ${total}`;
   }
 
   function applyFilters() {
